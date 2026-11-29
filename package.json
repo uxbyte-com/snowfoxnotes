@@ -2,7 +2,7 @@
   "$schema": "https://www.schemastore.org/package.json",
   "name": "snowfox-notes",
   "license": "AGPL-3.0-or-later",
-  "homepage": "https://snowfoxnotes.de",
+  "homepage": "https://snowfoxnotes.com",
   "private": true,
   "type": "module",
   "scripts": {

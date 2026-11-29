@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://snowfoxnotes.de">snowfoxnotes.de</a> · English · <a href="README.de.md">Deutsch</a>
+  <a href="https://snowfoxnotes.com">snowfoxnotes.com</a> · English · <a href="README.de.md">Deutsch</a>
 </p>
 
 ![The three columns of Snowfox Notes: sidebar, note list and editor](public/help/uebersicht.webp)
