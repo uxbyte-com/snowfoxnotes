@@ -1,0 +1,11 @@
+[
+  { "id": "blue", "label": "Eisblau", "en": "Ice blue", "from": "#7cc6f4", "to": "#1a6fb9", "v": "e457b0be7a" },
+  { "id": "indigo", "label": "Indigo", "en": "Indigo", "from": "#5e5ce6", "to": "#3634a3", "v": "e8a0303814" },
+  { "id": "purple", "label": "Violett", "en": "Purple", "from": "#bf5af2", "to": "#7a3bb5", "v": "fc5125a796" },
+  { "id": "pink", "label": "Pink", "en": "Pink", "from": "#ff375f", "to": "#c41e5a", "v": "5fc2e62297" },
+  { "id": "red", "label": "Rot", "en": "Red", "from": "#ff453a", "to": "#b8231a", "v": "1d989c2dfa" },
+  { "id": "orange", "label": "Orange", "en": "Orange", "from": "#ff9f0a", "to": "#e0551c", "v": "fde76099f7" },
+  { "id": "green", "label": "Grün", "en": "Green", "from": "#30d158", "to": "#1a9e4b", "v": "0e28c7984c" },
+  { "id": "teal", "label": "Türkis", "en": "Teal", "from": "#40c8e0", "to": "#1b8fa8", "v": "5454a0e8cf" },
+  { "id": "graphite", "label": "Graphit", "en": "Graphite", "from": "#8e8e93", "to": "#48484a", "v": "6fbd9dd6cd" }
+]

@@ -1,0 +1,722 @@
+/* PDF documents: viewer, drawing, comments and the notes panel beside it. */
+
+/*
+ * Writing on the PDF.
+ *
+ * The layer sits exactly on top of the page. While reading it lets everything
+ * through (`pointer-events: none`) – you scroll as if it were not there. Only
+ * a tool makes it tangible, and then `touch-action: none` keeps the browser
+ * from interpreting the stroke as a swipe gesture.
+ */
+.pdf-ink {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/*
+ * Doubly secured against the copy menu: the hand resting on the sheet must not
+ * trigger anything while writing – not even where a Safari version does not
+ * honor the inheritance of -webkit-touch-callout. The actual protection lives
+ * in resources/js/pdf/palm-rejection.ts; this is the belt to those braces.
+ */
+.pdf-page,
+.pdf-page__canvas,
+.pdf-ink,
+.pdf-ink__sheet {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Below the finished strokes, on top the stroke currently being drawn. */
+.pdf-ink__sheet {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.pdf-ink:not([data-mode='read']) {
+  pointer-events: auto;
+}
+
+.pdf-ink[data-mode='pen'],
+.pdf-ink[data-mode='marker'] {
+  cursor: crosshair;
+}
+
+.pdf-ink[data-mode='eraser'] {
+  cursor: cell;
+}
+
+.pdf-ink[data-mode='comment'] {
+  cursor: copy;
+}
+
+.pdf__tools {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 12px;
+  border-bottom: 0.5px solid var(--separator);
+  background: var(--bg-elevated);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pdf__tools::-webkit-scrollbar {
+  display: none;
+}
+
+.pdf__tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 17px;
+  transition: background 0.12s var(--ease-ios);
+}
+
+.pdf__tool:hover {
+  background: var(--fill-hover);
+}
+
+.pdf__tool--on {
+  background: var(--accent-quiet);
+  color: var(--accent);
+}
+
+.pdf__color {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.pdf__color--on {
+  border-color: var(--accent);
+  transform: scale(1.15);
+}
+
+.pdf__width {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+}
+
+.pdf__width span {
+  display: block;
+  width: 16px;
+  border-radius: 999px;
+  background: var(--text-secondary);
+}
+
+.pdf__width--on {
+  background: var(--accent-quiet);
+}
+
+.pdf__width--on span {
+  background: var(--accent);
+}
+
+/*
+ * The dedicated writing surface.
+ *
+ * It lies above everything – like the image viewer, below the dialogs. The
+ * dark background starts below the status bar so its digits stay
+ * readable.
+ */
+.pdf-edit {
+  position: fixed;
+  inset: 0;
+  top: var(--safe-top);
+  z-index: 115;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-app);
+  animation: fade-in 0.18s var(--ease-ios);
+  /*
+   * Nothing can be selected: on a tablet a long press would otherwise pull the
+   * copy menu over the page in the middle of writing.
+   */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.pdf-edit__header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px max(12px, var(--safe-left)) 8px max(12px, var(--safe-right));
+  border-bottom: 0.5px solid var(--separator);
+  background: var(--bg-editor);
+}
+
+.pdf-edit__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pdf-edit__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--bg-app);
+  overscroll-behavior: contain;
+  padding-bottom: var(--safe-bottom);
+}
+
+/*
+ * Where there is no pen, the finger draws on the page and scrolls in the
+ * margin next to it. With a pen, **nothing** moves the page while writing: a
+ * single finger is rejected anyway, two fingers zoom and pan via the gesture
+ * in resources/js/pdf/zoom.ts. If the device took the edge of a hand at the
+ * margin as a swipe, it would cancel the pen – and the stroke would break off
+ * in the middle of a letter.
+ */
+.pdf-edit__scroll[data-finger='draws'] {
+  touch-action: pan-y;
+}
+
+.pdf-edit__scroll[data-finger='stylus'] {
+  touch-action: none;
+}
+
+/* In writing mode a stroke must not count as a swipe gesture. */
+.pdf-edit .pdf-ink:not([data-mode='read']) {
+  touch-action: none;
+}
+
+/* Spacing and padding come from .button. */
+.pdf__edit {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  font-size: 12.5px;
+}
+
+/* A pinned comment. */
+.pdf-comment {
+  position: absolute;
+  z-index: 2;
+}
+
+.pdf-comment__marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.pdf-comment__box {
+  position: absolute;
+  left: 18px;
+  top: -8px;
+  width: 220px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-popover);
+}
+
+.pdf-comment__field {
+  width: 100%;
+  border: none;
+  background: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.pdf-comment__field:focus {
+  outline: none;
+}
+
+/* When reading: the text, not the field. */
+.pdf-comment__field--read {
+  margin: 0;
+  padding: 2px 4px;
+  white-space: pre-wrap;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/*
+ * PDF viewer.
+ *
+ * The pages are stacked on a grey background – like in any PDF program. The
+ * background is darker than the paper so you can see the edge of the
+ * page.
+ */
+.pdf {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.pdf__bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 12px;
+  border-bottom: 0.5px solid var(--separator);
+  background: var(--bg-editor);
+}
+
+.pdf__status {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pdf__spacer {
+  flex: 1;
+}
+
+.pdf__zoom-controls {
+  display: contents;
+}
+
+.pdf__zoom {
+  min-width: 52px;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pdf__zoom:hover {
+  background: var(--fill-hover);
+}
+
+.pdf__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--bg-app);
+  overscroll-behavior: contain;
+}
+
+.pdf__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 60px 0;
+}
+
+.pdf__progress {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Spacer for two-finger zoom: during the gesture the pages are only stretched
+ * – meanwhile this holds the space they need when stretched.
+ */
+.pdf__magnifier {
+  width: max-content;
+  margin: 0 auto;
+}
+
+.pdf__magnifier > .pdf__pages {
+  margin: 0;
+}
+
+.pdf__pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 0 auto;
+  padding: 16px 0 24px;
+}
+
+.pdf-page {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  /* A flat shadow sets the sheet apart from the grey background. */
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.pdf-page__canvas {
+  display: block;
+  /* The sheet dictates the size; the image resolution does not depend on it. */
+  width: 100%;
+  height: 100%;
+}
+
+/* As long as nothing is drawn, at least the page number is shown. */
+.pdf-page__number {
+  position: absolute;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+/*
+ * Full-screen image.
+ *
+ * As with dialogs, the dark background only starts below the status bar –
+ * otherwise its black digits would sit on black. Layer 115: above dialogs
+ * and menus, because when opened from the media library it is the topmost,
+ * below the drag preview.
+ */
+.viewer {
+  position: fixed;
+  inset: 0;
+  top: var(--safe-top);
+  z-index: 115;
+  display: flex;
+  flex-direction: column;
+  background: #0b0b0c;
+  animation: fade-in 0.18s var(--ease-ios);
+  /* The viewer knows its own gestures – the browser should stay out of it. */
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+.viewer__bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px max(12px, var(--safe-right)) 10px max(12px, var(--safe-left));
+}
+
+.viewer__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.12s var(--ease-ios);
+}
+
+.viewer__action:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.viewer__action--round {
+  width: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
+.viewer__action .icon {
+  font-size: 16px;
+}
+
+.viewer__surface {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 max(0px, var(--safe-right)) max(0px, var(--safe-bottom)) max(0px, var(--safe-left));
+}
+
+.viewer__image {
+  /* Fills the area instead of sitting centered at original size: "view large"
+     should mean large. Images are scaled to 1600 px on insert anyway, so
+     upscaling is rare. */
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* The image carries the zoom – the area beneath stays still. */
+  transform-origin: center;
+  will-change: transform;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* The PDF viewer fills the column below the header. */
+.pdf-host {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- PDF viewer (framework-free): notice next to the page indicator ----------
+ * „Nicht gespeichert" when the server has not accepted a page with
+ * annotations – blocks nothing, disappears as soon as it has. Quiet
+ * (grey) for mere information such as „Offline – ohne Anmerkungen".
+ */
+.pdf__warning {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin-left: 8px;
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--danger);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pdf__warning .icon {
+  flex: none;
+  font-size: 14px;
+}
+
+.pdf__warning--quiet {
+  color: var(--text-secondary);
+}
+
+/* On phones: do not stretch „Bearbeiten" across the whole bar, do not wrap the page number. */
+.pdf__bar .pdf__edit {
+  flex: none;
+  font-size: 12.5px;
+}
+
+.pdf__status {
+  white-space: nowrap;
+}
+
+/* Notes on a PDF – panel next to the viewer */
+.pdf-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pdf-header .editor__title {
+  flex: 1;
+  min-width: 0;
+}
+
+.pdf-header__button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pdf-notes__count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+.pdf-surface {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  position: relative;
+}
+
+.pdf-surface > .pdf-host {
+  min-width: 0;
+}
+
+.pdf-notes {
+  flex: none;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px;
+  overflow-y: auto;
+  border-left: 0.5px solid var(--separator);
+  background: var(--bg-editor);
+}
+
+.pdf-notes__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pdf-notes__quick textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 64px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.pdf-notes__buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.pdf-notes__tip {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.pdf-notes__more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin: -4px 0 0 -8px;
+}
+
+.pdf-notes__more .text-button {
+  white-space: nowrap;
+}
+
+.pdf-notes__buttons .button {
+  flex: none;
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+.pdf-notes__empty,
+.pdf-notes__status {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.pdf-notes__status:empty {
+  display: none;
+}
+
+.pdf-notes__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pdf-notes__entry {
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: var(--radius-sm);
+}
+
+.pdf-notes__entry:hover {
+  background: var(--fill-hover);
+}
+
+.pdf-notes__title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.pdf-notes__title .icon {
+  flex: none;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.pdf-notes__title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdf-notes__excerpt {
+  margin: 3px 0 0 21px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pdf-notes__pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 5px 0 0 21px;
+}
+
+.pdf-notes__page {
+  cursor: pointer;
+}
+
+.pdf-notes__page:hover {
+  color: var(--accent-text);
+}
+
+/* On phones: a sheet over the lower part of the PDF. */
+@media (max-width: 860px) {
+  .pdf-notes {
+    position: absolute;
+    inset: auto 0 0 0;
+    width: auto;
+    max-height: 62%;
+    border-left: none;
+    border-top: 0.5px solid var(--separator);
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.18);
+    padding-bottom: calc(12px + var(--safe-bottom, 0px));
+    z-index: 5;
+  }
+
+  .pdf-header__button span:not(.pdf-notes__count),
+  .pdf-notes__tip {
+    visibility: hidden;
+  }
+
+  .pdf-header__button span:not(.pdf-notes__count) {
+    display: none;
+  }
+}

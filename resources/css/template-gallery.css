@@ -1,0 +1,789 @@
+/*
+ * The template gallery (livewire/template-gallery.blade.php): one card across
+ * list and editor column, tiles that show each template as a small page, and
+ * the dialog that shows it large.
+ */
+
+.app > .template-gallery {
+  grid-column: 2 / 4;
+  background: var(--bg-card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.app[data-focus='on'] > .template-gallery {
+  grid-column: 1;
+}
+
+.template-gallery__packages .button,
+.template-gallery__all,
+.template-gallery__market-intro .button,
+.empty-state .button {
+  flex: none;
+}
+
+/* The header carries only the way to the folders – on phones. On the desktop the big heading below says it all. */
+@media (min-width: 861px) {
+  .template-gallery__header {
+    display: none;
+  }
+}
+
+.template-gallery__busy {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.template-gallery__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px 28px 40px;
+}
+
+.template-gallery__intro {
+  padding: 12px 0 18px;
+}
+
+.template-gallery__title {
+  margin: 0 0 6px;
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+
+.template-gallery__lead {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.template-gallery__tabs .segmented {
+  max-width: 460px;
+}
+
+.template-gallery__count {
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary);
+}
+
+.template-gallery__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 16px 0 4px;
+}
+
+.template-gallery__search {
+  flex: 0 1 300px;
+  min-height: 36px;
+}
+
+.template-gallery__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.template-gallery__all {
+  margin-left: auto;
+}
+
+.chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--fill-control);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.12s var(--ease-ios);
+}
+
+.chip:hover {
+  background: var(--fill-hover);
+}
+
+.chip--on,
+.chip--on:hover {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.template-gallery__outcome {
+  padding-top: 10px;
+}
+
+.template-gallery__outcome .dialog__text {
+  text-align: left;
+  margin: 0 0 4px;
+}
+
+.template-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 26px 22px;
+  padding-top: 14px;
+}
+
+/* Packages: a quiet strip at the foot – reading one in or passing templates on is rarer than using them. */
+.template-gallery__packages {
+  display: flex;
+  align-items: center;
+  gap: 14px 16px;
+  margin-top: 40px;
+  padding: 18px 20px;
+  border: 1px dashed var(--separator);
+  border-radius: var(--radius-lg);
+}
+
+.template-gallery__packages-icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: var(--text-tertiary);
+}
+
+.template-gallery__packages-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.template-gallery__packages-text h3 {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.template-gallery__packages-text p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.template-gallery__packages-text .settings__problem {
+  margin-top: 6px;
+  color: var(--danger);
+}
+
+.template-gallery__packages-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.template-gallery__market-intro {
+  max-width: 520px;
+  margin: 28px auto 0;
+  padding: 32px 28px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(160deg, var(--accent-quiet), transparent 70%);
+  text-align: center;
+}
+
+.template-gallery__market-intro h3 {
+  margin: 10px 0 8px;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.template-gallery__market-intro p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.template-gallery__market-icon {
+  width: 40px;
+  height: 40px;
+  color: var(--accent);
+}
+
+.template-gallery__privacy {
+  font-size: 12px !important;
+}
+
+/* A tile: the page on top, name and what it is for below. The button's ::after makes the whole tile clickable. */
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tile__paper {
+  position: relative;
+  aspect-ratio: 4 / 3.2;
+  margin-bottom: 8px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-app);
+  overflow: hidden;
+  transition:
+    transform 0.2s var(--ease-ios),
+    box-shadow 0.2s var(--ease-ios);
+}
+
+.tile:hover .tile__paper,
+.tile:focus-within .tile__paper {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+.tile:focus-within .tile__paper {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tile__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile__badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.tile__badge .icon {
+  width: 12px;
+  height: 12px;
+}
+
+.tile__badge--price {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+/* An added one that ships in a better version now – worth a look. */
+.tile__badge--newer {
+  background: var(--accent-quiet);
+  color: var(--accent-text);
+}
+
+.tile__name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.tile__kind {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--text-tertiary);
+}
+
+.tile__open {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.tile__open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.tile__open:focus-visible {
+  outline: none;
+}
+
+.tile__description {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.tile__category {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--fill-control);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/*
+ * The page: a note as it will look. Sized in em, so the tile can show it at a
+ * fifth of the dialog's size with the same proportions.
+ */
+.paper {
+  display: block;
+  height: 100%;
+  padding: 2.2em 2.4em;
+  background: var(--bg-editor);
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.paper--thumb {
+  position: absolute;
+  inset: 14px 14px 0;
+  height: auto;
+  padding: 1.8em 2em;
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+  font-size: 7px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* A wide table runs off the small page instead of breaking its words letter by letter. */
+.paper--thumb .paper__body :is(th, td) {
+  overflow-wrap: normal;
+}
+
+/* The page fades out at the foot of the tile instead of being cut off. */
+.paper--thumb::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 30%;
+  background: linear-gradient(transparent, var(--bg-editor));
+}
+
+.paper__title {
+  margin-bottom: 0.6em;
+  font-size: 1.9em;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.paper__body > :first-child {
+  margin-top: 0;
+}
+
+.paper__body h1,
+.paper__body h2,
+.paper__body h3 {
+  margin: 1.1em 0 0.4em;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.paper__body h1 {
+  font-size: 1.6em;
+}
+
+.paper__body h2 {
+  font-size: 1.3em;
+}
+
+.paper__body h3 {
+  font-size: 1.1em;
+}
+
+.paper__body p,
+.paper__body ul,
+.paper__body ol,
+.paper__body table,
+.paper__body blockquote,
+.paper__body pre {
+  margin: 0 0 0.75em;
+}
+
+.paper__body ul,
+.paper__body ol {
+  padding-left: 1.4em;
+}
+
+/* Task lists: the box where the bullet would be. */
+.paper__body li:has(> input[type='checkbox']) {
+  list-style: none;
+  margin-left: -1.4em;
+}
+
+.paper__body input[type='checkbox'] {
+  width: 1em;
+  height: 1em;
+  margin: 0 0.45em 0 0;
+  vertical-align: -0.12em;
+  accent-color: var(--accent);
+}
+
+.paper__body table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.paper__body th,
+.paper__body td {
+  padding: 0.35em 0.6em;
+  border: 1px solid var(--separator);
+  text-align: left;
+}
+
+.paper__body th {
+  background: var(--fill-control);
+}
+
+.paper__body blockquote {
+  padding-left: 0.9em;
+  border-left: 0.25em solid var(--accent);
+  color: var(--text-secondary);
+}
+
+.paper__body mark {
+  padding: 0 0.15em;
+  border-radius: 0.2em;
+  background: rgba(255, 214, 10, 0.45);
+  color: inherit;
+}
+
+/* A task's day, as the editor marks it. */
+.paper__body .day {
+  padding: 0 0.3em;
+  border-radius: 0.3em;
+  background: var(--accent-quiet);
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.paper__body code {
+  padding: 0.1em 0.3em;
+  border-radius: 0.3em;
+  background: var(--bg-code);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.paper__body img {
+  max-width: 100%;
+  border-radius: 0.5em;
+}
+
+.paper__body hr {
+  border: none;
+  border-top: 1px solid var(--separator);
+}
+
+.paper__tree {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  font-size: 1.9em;
+}
+
+.paper__tree-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding-left: calc(var(--depth, 0) * 1em);
+  font-weight: 600;
+}
+
+.paper__tree-row--note {
+  padding-left: 1em;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.paper__tree-row .icon {
+  width: 1.1em;
+  height: 1.1em;
+  color: var(--accent);
+}
+
+.paper__empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--text-tertiary);
+}
+
+.paper__empty .icon {
+  width: 7em;
+  height: 7em;
+}
+
+/* The dialog: the page large on the left, what it is and what can be done on the right. */
+.template-dialog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  max-width: min(1040px, 94vw);
+  height: min(720px, 90vh);
+  padding: 0;
+  overflow: hidden;
+}
+
+.template-dialog__preview {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg-app);
+}
+
+.template-dialog__notes {
+  display: flex;
+  gap: 4px;
+  padding: 12px 16px 0;
+  overflow-x: auto;
+  flex: none;
+}
+
+.template-dialog__note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+.template-dialog__note small {
+  display: block;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.template-dialog__note[aria-selected='true'] {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.template-dialog__page {
+  flex: 1;
+  min-height: 0;
+  margin: 16px 16px 0;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+  background: var(--bg-editor);
+}
+
+.template-dialog__page .paper {
+  height: auto;
+  min-height: 100%;
+}
+
+.template-dialog__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.template-dialog__side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px 24px 22px;
+  overflow-y: auto;
+}
+
+.template-dialog__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.template-dialog__title {
+  margin: 0;
+  padding-right: 28px;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.template-dialog__subtitle {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.template-dialog__description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.template-dialog__side .dialog__text {
+  text-align: left;
+  margin: 0;
+}
+
+.template-dialog__facts,
+.template-dialog__contents {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.template-dialog__facts li,
+.template-dialog__contents li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.template-dialog__facts .icon,
+.template-dialog__contents .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+}
+
+.template-dialog__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.template-dialog__actions .button {
+  justify-content: center;
+}
+
+.template-dialog__hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.template-dialog__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 100%;
+}
+
+.template-dialog__form .template-dialog__actions {
+  flex-direction: row;
+  justify-content: flex-end;
+}
+
+.field__input.templates__textarea {
+  width: 100%;
+  min-height: 56px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.template-export {
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.template-export__choice {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.templates__choice {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.templates__choice-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .template-gallery__inner {
+    padding: 4px 16px 32px;
+  }
+
+  .template-gallery__title {
+    font-size: 26px;
+  }
+
+  .template-gallery__packages {
+    flex-wrap: wrap;
+  }
+
+  .template-gallery__packages-icon {
+    display: none;
+  }
+
+  .template-gallery__packages-actions {
+    justify-content: flex-start;
+  }
+
+  .template-gallery__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+
+  .template-gallery__all {
+    margin-left: 0;
+  }
+
+  .template-dialog {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: 92vh;
+  }
+
+  .template-dialog__side {
+    max-height: 46vh;
+    padding: 18px 18px 16px;
+  }
+
+  .template-dialog__actions {
+    margin-top: 6px;
+  }
+}

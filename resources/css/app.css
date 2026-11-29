@@ -1,0 +1,33 @@
+/*
+ * The app's stylesheet, by area. Vite bundles the imports into one file.
+ *
+ * The order is the cascade: base first, then the areas, then what has to win
+ * over them – the layouts for narrower screens and fingers, and last the
+ * variants of shared parts (.icon--xs, .button--fixed …). A rule that
+ * overrides one from another file belongs in a later file, or in
+ * layout/responsive.css when it depends on the screen.
+ */
+@import './fonts.css';
+
+@import './base/tokens.css';
+@import './base/base.css';
+@import './components/controls.css';
+
+@import './layout/shell.css';
+@import './layout/sidebar.css';
+@import './layout/note-list.css';
+@import './editor/editor.css';
+@import './editor/diagrams.css';
+@import './editor/content.css';
+@import './editor/pdf.css';
+
+@import './components/menus.css';
+@import './components/dragdrop.css';
+@import './assistant.css';
+@import './settings.css';
+@import './template-gallery.css';
+@import './help.css';
+@import './pages.css';
+
+@import './layout/responsive.css';
+@import './base/utilities.css';

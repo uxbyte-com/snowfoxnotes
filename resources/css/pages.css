@@ -1,0 +1,250 @@
+/* Pages outside the workspace: sign-in, OAuth consent, the share target, legal links, print. */
+
+/* Print view for a single note */
+#print-view {
+  display: none;
+}
+
+@media print {
+  body > *:not(#print-view) {
+    display: none !important;
+  }
+
+  #print-view {
+    display: block;
+    padding: 0;
+    color: #000;
+    background: #fff;
+    font-family: var(--font-ui);
+    font-size: 11.5pt;
+    line-height: 1.55;
+  }
+
+  #print-view h1 {
+    font-size: 20pt;
+    margin: 0 0 4pt;
+  }
+
+  /* When several are printed together, each subsequent one starts on a new page. */
+  #print-view .print-view__note {
+    /* Headings and header rows should not stand alone at the bottom of a page. */
+    break-inside: auto;
+  }
+
+  #print-view .print-view__note--break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  #print-view .print-view__meta {
+    margin: 0 0 16pt;
+    padding-bottom: 8pt;
+    border-bottom: 0.5pt solid #999;
+    font-size: 9pt;
+    color: #444;
+  }
+
+  #print-view .print-view__body h1,
+  #print-view .print-view__body h2,
+  #print-view .print-view__body h3 {
+    break-after: avoid;
+    margin: 14pt 0 4pt;
+  }
+
+  #print-view .print-view__body pre,
+  #print-view .print-view__body blockquote {
+    break-inside: avoid;
+  }
+
+  #print-view .print-view__body pre {
+    background: #f2f2f2;
+    padding: 8pt;
+    border-radius: 4pt;
+    font-size: 9.5pt;
+  }
+
+  #print-view .print-view__body blockquote {
+    margin: 0;
+    padding-left: 10pt;
+    border-left: 2pt solid #bbb;
+    color: #333;
+  }
+
+  #print-view .print-view__body a {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  #print-view .print-view__body .note-link {
+    background: none;
+    padding: 0;
+  }
+
+  #print-view .print-view__body mark {
+    background: #ffe98a;
+  }
+
+  #print-view .print-view__body img {
+    max-width: 100%;
+  }
+
+  @page {
+    margin: 18mm 16mm;
+  }
+}
+
+/* The OAuth consent page: what the app may do, as two choices */
+.oauth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.oauth-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.oauth-choice__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.oauth-choice__option:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-quiet);
+}
+
+.oauth-choice__option input {
+  margin: 3px 0 0;
+  accent-color: var(--accent);
+}
+
+.oauth-choice__label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.oauth-choice__hint {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.field__hint.oauth-note {
+  margin-top: 14px;
+  text-align: center;
+}
+
+/* Sign-in when there is a server behind it */
+.signin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: max(24px, var(--safe-top)) max(24px, var(--safe-right)) max(24px, var(--safe-bottom))
+    max(24px, var(--safe-left));
+  background: var(--bg-app);
+}
+
+.signin__card {
+  width: 100%;
+  max-width: 360px;
+  padding: 26px 24px 22px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-editor);
+  box-shadow: var(--shadow-modal);
+}
+
+.field__hint.signin__note {
+  text-align: center;
+  margin-top: 12px;
+}
+
+.field__input.signin__code {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+.dialog__text.signin__welcome {
+  color: var(--text-primary);
+}
+
+.legal-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.legal-links a {
+  color: var(--text-secondary);
+}
+
+/* "Teilen an …" – the draft from the share menu (resources/views/livewire/share-target.blade.php). */
+.signin__card.share {
+  max-width: 480px;
+}
+
+.field__input.share__text {
+  width: 100%;
+  min-height: 88px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field__hint.share__link {
+  overflow-wrap: anywhere;
+}
+
+.share__files {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.share__file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.share__thumb {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.icon.share__file-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.share__file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

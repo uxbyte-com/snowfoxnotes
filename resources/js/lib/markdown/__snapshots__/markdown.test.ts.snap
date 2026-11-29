@@ -1,0 +1,85 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`htmlToMarkdown > round-trips the storage format 1`] = `
+"# Titel
+
+Text mit **fett**, *kursiv*, ~~durch~~, ==markiert==, \`code\` und <u>unterstrichen</u>.
+
+Verweis auf [[nt_abc|Andere Notiz]] und [[Nur Titel]], [Web](https://example.com).
+
+-   eins
+-   zwei
+
+1.  erstens
+2.  zweitens
+
+- [x] erledigt
+- [ ] offen
+
+> Zitat
+
+| Kopf | Spalte |
+| --- | --- |
+| a | **b** |
+
+\`\`\`js
+const x = 1
+\`\`\`
+
+\`\`\`mermaid
+graph TD; A-->B
+\`\`\`
+
+![Foto](bild:img1) ![Weg](bild:gone)
+
+[Bericht.pdf](datei:att1) [Alt.pdf](datei:missing)
+
+Hallo [@Mara](person:7)
+
+---"
+`;
+
+exports[`markdownToHtml > renders the storage format into editor HTML 1`] = `
+"<h1>Titel</h1>
+<p>Text mit <strong>fett</strong>, <em>kursiv</em>, <del>durch</del>, <mark>markiert</mark>, <code>code</code> und <u>unterstrichen</u>.</p>
+<p>Verweis auf <a class="note-link" data-note-id="nt_abc" data-note-label="Andere Notiz">Andere Notiz</a> und <a class="note-link" data-note-id="" data-note-label="Nur Titel">Nur Titel</a>, <a href="https://example.com">Web</a>.</p>
+<ul>
+<li>eins</li>
+<li>zwei</li>
+</ul>
+<ol>
+<li>erstens</li>
+<li>zweitens</li>
+</ol>
+<ul data-type="taskList">
+<li data-type="taskItem" data-checked="true"> erledigt</li>
+<li data-type="taskItem" data-checked="false"> offen</li>
+</ul>
+<blockquote>
+<p>Zitat</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Kopf</th>
+<th>Spalte</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>a</td>
+<td><strong>b</strong></td>
+</tr>
+</tbody></table>
+<pre><code class="language-js">const x = 1
+</code></pre>
+<div data-diagram="graph TD; A-->B
+" class="note-diagram">graph TD; A--&gt;B
+</div>
+<p><img src="/files/img1" alt="Foto" data-image-id="img1" width="640" height="480"> <img alt="Weg" data-image-id="gone" data-missing="true"></p>
+<p><a data-file-id="att1" data-name="Bericht.pdf" data-size="2048" data-mime="application/pdf">Bericht.pdf</a> <a data-file-id="missing" data-name="Alt.pdf" data-missing="true">Alt.pdf</a></p>
+<p>Hallo <a data-person="7" data-name="Mara">@Mara</a></p>
+<hr>
+"
+`;
+
+exports[`markdownToPlainText > strips markup for list previews 1`] = `"Titel Text mit fett, kursiv, durch, markiert, code und unterstrichen. Verweis auf Andere Notiz und Nur Titel, Web. eins zwei erstens zweitens erledigt offen Zitat Kopf · Spalte a · b Bericht.pdf Alt.pdf Hallo @Mara"`;

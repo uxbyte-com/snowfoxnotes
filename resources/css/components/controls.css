@@ -1,0 +1,505 @@
+/* Controls used everywhere: buttons, fields, switches, segmented choices, chips. */
+
+/* Round icon button */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  font-size: 17px;
+  color: var(--accent);
+  transition:
+    background 0.15s var(--ease-ios),
+    transform 0.15s var(--ease-ios);
+}
+
+.icon-button:hover {
+  background: var(--fill-hover);
+}
+
+.icon-button:active {
+  transform: scale(0.9);
+  background: var(--fill-active);
+}
+
+.icon-button:disabled {
+  color: var(--text-tertiary);
+  cursor: default;
+  background: none;
+  transform: none;
+}
+
+.icon-button--quiet {
+  color: var(--text-secondary);
+}
+
+.icon-button--danger {
+  color: var(--danger);
+}
+
+.disclosure {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-left: -6px;
+  border-radius: 50%;
+  font-size: 13px;
+  color: var(--text-tertiary);
+  transition:
+    transform 0.2s var(--ease-ios),
+    background 0.12s var(--ease-ios);
+}
+
+.disclosure:hover {
+  background: var(--fill-active);
+}
+
+.disclosure--open {
+  transform: rotate(90deg);
+}
+
+.rename-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: var(--bg-editor);
+  border-radius: 5px;
+  padding: 1px 5px;
+  margin: -2px 0;
+  font-size: 13px;
+  box-shadow: 0 0 0 2px var(--accent);
+  color: var(--text-primary);
+}
+
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition: background 0.12s var(--ease-ios);
+}
+
+.text-button--strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.text-button:hover {
+  background: var(--fill-hover);
+  color: var(--text-primary);
+}
+
+.tag-chip {
+  background: rgba(255, 255, 255, 0.26);
+  color: #fff;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--fill-control);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.empty-state__icon {
+  font-size: 40px;
+  color: var(--text-tertiary);
+  opacity: 0.6;
+}
+
+.empty-state__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.empty-state__text {
+  font-size: 13px;
+  margin: 0;
+  max-width: 34ch;
+}
+
+.tag-chip--editable {
+  padding: 3px 4px 3px 9px;
+  font-size: 12px;
+  background: var(--accent-quiet);
+  color: var(--accent-text);
+}
+
+.tag-chip__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font-size: 9px;
+  opacity: 0.6;
+}
+
+.tag-chip__remove:hover {
+  opacity: 1;
+  background: rgba(110, 125, 140, 0.25);
+}
+
+.tag-input {
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 12px;
+  /* Room for the whole placeholder "Label hinzufügen". */
+  width: 17ch;
+  padding: 3px 2px;
+  color: var(--text-primary);
+}
+
+.tag-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.pill-button {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  transition:
+    opacity 0.12s var(--ease-ios),
+    transform 0.12s var(--ease-ios);
+}
+
+.pill-button:active {
+  transform: scale(0.96);
+}
+
+.pill-button--quiet {
+  background: var(--fill-active);
+  color: var(--text-primary);
+}
+
+.pill-button--danger {
+  background: var(--danger-fill);
+  color: #fff;
+}
+
+.field {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.field__label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.field__input {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: var(--radius-md);
+  border: none;
+  outline: none;
+  background: var(--fill-control);
+  font-size: 14px;
+}
+
+.field__input:focus {
+  box-shadow: 0 0 0 3px var(--accent-quiet);
+}
+
+.field__hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--fill-control);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition:
+    transform 0.12s var(--ease-ios),
+    opacity 0.12s var(--ease-ios);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button--primary {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.button--danger {
+  background: var(--danger-fill);
+  color: #fff;
+}
+
+/* Grey like a plain button, red only in its word – for deleting that is not the main action */
+.button.button--danger-quiet {
+  color: var(--danger);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* The browser's default ring looks awkward on filled surfaces. */
+.button:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+/* iOS-style segmented control */
+.segmented {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-md);
+  background: var(--fill-control);
+}
+
+.segmented__option {
+  flex: 1 1 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition:
+    background 0.16s var(--ease-ios),
+    box-shadow 0.16s var(--ease-ios),
+    color 0.16s var(--ease-ios);
+}
+
+.segmented__option:hover {
+  color: var(--text-primary);
+}
+
+.segmented__option--on {
+  background: var(--segment-on);
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+.segmented__option:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-quiet);
+}
+
+.spinner--small {
+  width: 15px;
+  height: 15px;
+  border-width: 2px;
+  flex: none;
+}
+
+.back-button--always {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px 4px 2px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--accent-text);
+}
+
+.back-button--always:hover {
+  background: var(--fill-hover);
+}
+
+/* An on/off switch – a checkbox in iOS shape */
+.switch {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 42px;
+  height: 26px;
+  margin: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-secondary) 42%, transparent);
+  cursor: pointer;
+  transition: background 0.18s var(--ease-ios);
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.18s var(--ease-ios);
+}
+
+.switch:checked {
+  background: var(--accent);
+}
+
+.switch:checked::after {
+  transform: translateX(16px);
+}
+
+.switch:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.field__hint code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--fill-control);
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+}
+
+/* Sync status in the sidebar */
+/* Warning when device storage is filling up – only then, but then clearly. */
+/* A message that must not be overlooked – e.g. rejected items during sync. */
+.field__warnung {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--fill-control);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.field__warnung .pill-button {
+  flex: none;
+  margin-left: auto;
+}
+
+.spinner {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2.5px solid var(--separator);
+  border-top-color: var(--accent);
+  animation: spin 0.7s linear infinite;
+}
+
+@media (min-width: 861px) {
+  /*
+   * On the desktop the columns sit side by side – a "back" would be
+   * pointless. Except for the way out of the settings: they fill the window
+   * here too, and without it you could not get back to the notes. The exception
+   * lives in the rule itself, not as a later override – otherwise the order in
+   * the stylesheet would decide whether you can find your way out again.
+   */
+  .back-button:not(.back-button--always),
+  .drawer-button {
+    display: none;
+  }
+}
+
+/* Links that look like buttons */
+a.text-button,
+a.gallery__open {
+  text-decoration: none;
+}
+
+/* Backlinks are links but look like buttons – without underline. */
+a.back-button {
+  text-decoration: none;
+}
+
+/* Checkmarks in the settings */
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.checkbox-row input:disabled + span {
+  color: var(--text-secondary);
+}
+
+.checkbox-row__hint {
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.button.button--file {
+  cursor: pointer;
+}
+
+.field__hint.field__hint--ok {
+  color: var(--accent-text);
+}
+
+.field__hint.field__hint--danger,
+.dialog__text.dialog__text--danger {
+  color: var(--danger);
+}
+
+.text-button.signin__switch {
+  margin: 12px auto 0;
+  display: flex;
+}
+
+.field__optional {
+  font-weight: 400;
+  color: var(--text-tertiary);
+}

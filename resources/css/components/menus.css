@@ -1,0 +1,448 @@
+/* Popover, menu, dialog, the menu as a sheet on phones, pickers and the first-launch tour. */
+
+/* ---------- The editing dialog ---------- */
+.dialog--wide {
+  max-width: min(960px, 94vw);
+  width: 100%;
+}
+
+.menu {
+  position: fixed;
+  z-index: 110;
+  min-width: 208px;
+  /* A long menu in a low window scrolls instead of losing its last entries. */
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 5px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: var(--shadow-popover);
+  animation: menu-in 0.16s var(--ease-ios);
+  transform-origin: top left;
+}
+
+.menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.menu__item:hover,
+.menu__item--open {
+  background: var(--accent-selection);
+  color: var(--text-on-accent);
+}
+
+.menu__item:disabled {
+  color: var(--text-tertiary);
+  cursor: default;
+  background: none;
+}
+
+/* Submenu */
+.menu__submenu {
+  position: relative;
+}
+
+/*
+ * Submenus sit next to the menu with a small gap. An invisible bridge across
+ * the gap makes sure the pointer does not fall through on its way there and
+ * close the menu.
+ */
+.menu[data-side]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 9px;
+}
+
+.menu[data-side='left']::before {
+  left: 100%;
+}
+
+.menu[data-side='right']::before {
+  right: 100%;
+}
+
+.menu__arrow {
+  flex: none;
+  font-size: 11px;
+  opacity: 0.5;
+  margin-right: -2px;
+}
+
+.menu__item--open .menu__arrow,
+.menu__item:hover .menu__arrow {
+  opacity: 0.85;
+}
+
+.menu__item--danger {
+  color: var(--danger);
+}
+
+.menu__item--danger:hover {
+  background: var(--danger-fill);
+  color: #fff;
+}
+
+.menu__item-icon {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.menu__label {
+  flex: 1;
+}
+
+.menu__check {
+  flex: none;
+  font-size: 12px;
+}
+
+.menu__separator {
+  height: 0.5px;
+  margin: 5px 8px;
+  background: var(--separator);
+}
+
+.menu__section-title {
+  padding: 6px 10px 3px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+/* Icon picker in the menu – the same look as the color row below it */
+.menu__icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 8px 8px;
+}
+
+.menu__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  color: var(--text-secondary);
+  transition: background 0.12s var(--ease-ios);
+}
+
+.menu__icon:hover {
+  background: var(--fill-hover);
+  color: var(--text-primary);
+}
+
+.menu__icon--on {
+  background: var(--accent-quiet);
+  color: var(--accent-text);
+}
+
+.menu__colors {
+  display: flex;
+  gap: 6px;
+  padding: 6px 10px 8px;
+}
+
+.menu__color {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  transition: transform 0.12s var(--ease-ios);
+}
+
+.menu__color:hover {
+  transform: scale(1.18);
+}
+
+.menu__color--on {
+  box-shadow:
+    0 0 0 2px var(--bg-elevated),
+    0 0 0 3.5px currentColor;
+}
+
+/*
+ * The box only takes focus so it is not left behind it – a ring around the
+ * whole dialog would be the wrong signal for that.
+ */
+.dialog:focus,
+.sidebar:focus {
+  outline: none;
+}
+
+.dialog {
+  width: 100%;
+  max-width: 380px;
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 22px 18px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-elevated);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: var(--shadow-modal);
+  animation: dialog-in 0.22s var(--ease-ios);
+}
+
+.dialog__icon {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+}
+
+.dialog__title {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.dialog__text {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.dialog__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Tour on first launch */
+.tour {
+  display: block;
+}
+
+.tour__image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+/* "Neu in Snowfox" above the title of the news after an update (ui/whats-new.ts). */
+.tour__kicker {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--accent-text);
+}
+
+.tour__action {
+  margin: -4px 0 8px;
+  text-align: center;
+}
+
+.tour__action .text-button {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.tour__svg {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+}
+
+/* The drawings are schematic – they work in light and dark alike. */
+.tour__surface {
+  fill: var(--fill-control);
+}
+
+/* Opaque, otherwise the color underneath shows through. */
+.tour__surface--filled {
+  fill: var(--bg-editor);
+}
+
+.tour__line {
+  fill: var(--text-tertiary);
+}
+
+.tour__line--strong {
+  fill: var(--text-secondary);
+}
+
+.tour__accent {
+  fill: var(--accent);
+}
+
+.tour__menu {
+  fill: var(--fill-active);
+}
+
+/* The ring around the finger: shows the hold without covering the content. */
+.tour__accent-ring {
+  fill: var(--accent-quiet);
+}
+
+.tour__thumbnail {
+  fill: var(--bg-code);
+}
+
+.tour__arrow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tour__arrow--secondary {
+  stroke: var(--text-secondary);
+}
+
+.tour__arrow--thin {
+  stroke: var(--text-tertiary);
+  stroke-width: 2.4;
+}
+
+.tour__text {
+  font-size: 9px;
+  font-weight: 600;
+  fill: var(--text-secondary);
+}
+
+.tour__text--secondary {
+  fill: var(--text-tertiary);
+}
+
+.tour__text--on-accent {
+  fill: #fff;
+}
+
+.tour__dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 4px 0 14px;
+}
+
+.tour__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--separator-strong);
+  transition: background 0.2s var(--ease-ios);
+}
+
+.tour__dot--active {
+  background: var(--accent);
+}
+
+/* Folder picker when creating a note */
+.folder-choice {
+  margin: 4px -8px 16px;
+  max-height: min(44vh, 320px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.folder-choice__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.folder-choice__item:hover {
+  background: var(--fill-hover);
+}
+
+.folder-choice__item--on,
+.folder-choice__item--on:hover {
+  background: var(--accent-selection);
+  color: var(--text-on-accent);
+}
+
+.folder-choice__icon {
+  flex: none;
+  font-size: 16px;
+  color: var(--accent);
+}
+
+.folder-choice__item--on .folder-choice__icon {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.folder-choice__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folder-choice__check {
+  flex: none;
+  font-size: 13px;
+}
+
+/* Menu as a dialog (on phones instead of the popover) */
+.menu-dialog__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  min-height: 40px;
+  margin: -6px 0 2px -8px;
+  padding: 0 8px 0 2px;
+  font-size: 15px;
+  color: var(--accent-text);
+}
+
+.menu-dialog__back .icon {
+  font-size: 19px;
+  stroke-width: 2.2;
+}
+
+.menu-dialog__back:active {
+  opacity: 0.5;
+}
+
+/* The items themselves look like in the popover – only the box is different. */
+.menu-dialog__list {
+  margin: 6px -8px 14px;
+  max-height: min(48vh, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---------- Modifiers that replace inline styles in the views ----------
+ * Doubled class selectors so they win like the inline styles did. */
+.dialog__actions.dialog__actions--flush {
+  margin-top: 0;
+}
+
+.dialog__actions.dialog__actions--spaced {
+  margin-top: 8px;
+}

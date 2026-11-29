@@ -1,0 +1,68 @@
+/* Drag & drop: the chip under the pointer, drop targets and markers. */
+
+/* Drag & drop */
+body.is-dragging,
+body.is-dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.drag-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 120;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.drag-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 240px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: var(--shadow-popover);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transform: translate(14px, -50%) rotate(-1.5deg);
+  transition: opacity 0.15s var(--ease-ios);
+}
+
+.drag-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.drag-chip--blocked {
+  opacity: 0.55;
+}
+
+/* Marker between two rows */
+.drop-line {
+  position: relative;
+  height: 2px;
+  margin: -1px 8px -1px 0;
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+.drop-line::before {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  background: var(--bg-sidebar);
+}

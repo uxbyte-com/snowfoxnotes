@@ -1,0 +1,11 @@
+{
+  "about": "How search folds text – shared by the server (app/Support/Text/Folding.php) and the browser (resources/js/lib/search.ts). `browserFolded` marks a known difference: the browser keeps ß.",
+  "cases": [
+    { "text": "MÖHRE", "folded": "mohre" },
+    { "text": "Crème brûlée", "folded": "creme brulee" },
+    { "text": "Ça va, École", "folded": "ca va, ecole" },
+    { "text": "Ångström", "folded": "angstrom" },
+    { "text": "Øre", "folded": "øre" },
+    { "text": "Straße", "folded": "strasse", "browserFolded": "straße" }
+  ]
+}

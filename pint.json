@@ -1,0 +1,13 @@
+{
+    "preset": "laravel",
+    "notPath": [
+        "public/check.php"
+    ],
+    "rules": {
+        "declare_strict_types": true,
+        "final_class": false
+    },
+    "exclude": [
+        "notizen-release"
+    ]
+}

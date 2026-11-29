@@ -1,0 +1,213 @@
+/* Diagrams in notes and their editor. */
+
+/* Diagrams */
+/*
+ * The text shows the picture, not the source.
+ *
+ * Centered and with space around it: a diagram is a thought of its own, not a
+ * paragraph. Tapping it opens it for editing.
+ */
+.note-diagram {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+  padding: 12px;
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-md);
+  background: var(--fill-control);
+  cursor: pointer;
+}
+
+.note-diagram--selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.note-diagram__image {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* The SVG brings its own dimensions – they must not blow up the column. */
+.note-diagram__image svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.note-diagram__empty {
+  margin: 0;
+  padding: 12px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+/* If the text does not render, it stays visible – otherwise you would not know what failed. */
+.note-diagram__error {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.note-diagram__error .icon {
+  color: var(--danger-fill);
+}
+
+.note-diagram__error pre {
+  margin: 0;
+  overflow-x: auto;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+
+.diagram {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  min-height: 340px;
+}
+
+/* Stacked on narrow devices – side by side both would be too cramped. */
+@media (max-width: 720px) {
+  .diagram {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+}
+
+.diagram__source {
+  min-height: 240px;
+  padding: 10px 12px;
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  resize: vertical;
+  tab-size: 4;
+}
+
+.diagram__preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-md);
+  background: var(--fill-control);
+}
+
+.diagram__image svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.diagram__empty {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-tertiary);
+}
+
+.diagram__error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--fill-control);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.diagram__error .icon {
+  flex: none;
+  color: var(--danger-fill);
+}
+
+/*
+ * The request to the assistant – right at the top and clearly visible.
+ *
+ * Mermaid syntax is the only real hurdle with diagrams. The way around it
+ * therefore belongs in first place, not behind an icon.
+ */
+.diagram__assist {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--fill-control);
+}
+
+.diagram__assist-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.diagram__assist-row .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  white-space: nowrap;
+}
+
+.diagram__request {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 13.5px;
+}
+
+.diagram__request:disabled {
+  opacity: 0.6;
+}
+
+/* Examples to tap – they show how far you can go. */
+.diagram__examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.diagram__example {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--separator);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.diagram__example:hover {
+  background: var(--fill-control);
+  color: var(--text-primary);
+}
+
+@media (max-width: 520px) {
+  .diagram__assist-row {
+    flex-direction: column;
+  }
+}
+
+.diagram__templates {
+  margin-bottom: 12px;
+}
+
+.diagram__template-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}

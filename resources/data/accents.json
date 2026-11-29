@@ -1,0 +1,164 @@
+[
+  {
+    "id": "blue",
+    "label": "Eisblau",
+    "en": "Ice blue",
+    "swatch": "#1a6fb9",
+    "light": {
+      "accent": "#1a6fb9",
+      "accentText": "#1968b0",
+      "accentSelection": "#1a6fb9",
+      "accentQuiet": "rgba(26, 111, 185, 0.12)"
+    },
+    "dark": {
+      "accent": "#2274c6",
+      "accentText": "#7cc6f4",
+      "accentSelection": "#2274c6",
+      "accentQuiet": "rgba(34, 116, 198, 0.22)"
+    }
+  },
+  {
+    "id": "indigo",
+    "label": "Indigo",
+    "en": "Indigo",
+    "swatch": "#5e5ce6",
+    "light": {
+      "accent": "#5e5ce6",
+      "accentText": "#5a58dd",
+      "accentSelection": "#5a58dd",
+      "accentQuiet": "rgba(94, 92, 230, 0.12)"
+    },
+    "dark": {
+      "accent": "#5e5ce6",
+      "accentText": "#8d8bed",
+      "accentSelection": "#5a58dd",
+      "accentQuiet": "rgba(94, 92, 230, 0.22)"
+    }
+  },
+  {
+    "id": "purple",
+    "label": "Violett",
+    "en": "Purple",
+    "swatch": "#af52de",
+    "light": {
+      "accent": "#af52de",
+      "accentText": "#9646be",
+      "accentSelection": "#9445bc",
+      "accentQuiet": "rgba(175, 82, 222, 0.12)"
+    },
+    "dark": {
+      "accent": "#af52de",
+      "accentText": "#c27ce6",
+      "accentSelection": "#9445bc",
+      "accentQuiet": "rgba(175, 82, 222, 0.22)"
+    }
+  },
+  {
+    "id": "pink",
+    "label": "Pink",
+    "en": "Pink",
+    "swatch": "#ff2d55",
+    "light": {
+      "accent": "#ff2d55",
+      "accentText": "#cb2444",
+      "accentSelection": "#c82343",
+      "accentQuiet": "rgba(255, 45, 85, 0.12)"
+    },
+    "dark": {
+      "accent": "#ff2d55",
+      "accentText": "#ff5f7e",
+      "accentSelection": "#c82343",
+      "accentQuiet": "rgba(255, 45, 85, 0.22)"
+    }
+  },
+  {
+    "id": "red",
+    "label": "Rot",
+    "en": "Red",
+    "swatch": "#ff3b30",
+    "light": {
+      "accent": "#ff3b30",
+      "accentText": "#c82e26",
+      "accentSelection": "#c42d25",
+      "accentQuiet": "rgba(255, 59, 48, 0.12)"
+    },
+    "dark": {
+      "accent": "#ff3b30",
+      "accentText": "#ff655d",
+      "accentSelection": "#c42d25",
+      "accentQuiet": "rgba(255, 59, 48, 0.22)"
+    }
+  },
+  {
+    "id": "orange",
+    "label": "Orange",
+    "en": "Orange",
+    "swatch": "#ff9500",
+    "light": {
+      "accent": "#c87500",
+      "accentText": "#9e5c00",
+      "accentSelection": "#9a5a00",
+      "accentQuiet": "rgba(200, 117, 0, 0.12)"
+    },
+    "dark": {
+      "accent": "#ff9500",
+      "accentText": "#ff9500",
+      "accentSelection": "#9a5a00",
+      "accentQuiet": "rgba(255, 149, 0, 0.22)"
+    }
+  },
+  {
+    "id": "green",
+    "label": "Grün",
+    "en": "Green",
+    "swatch": "#34c759",
+    "light": {
+      "accent": "#299c46",
+      "accentText": "#207b37",
+      "accentSelection": "#207936",
+      "accentQuiet": "rgba(41, 156, 70, 0.12)"
+    },
+    "dark": {
+      "accent": "#34c759",
+      "accentText": "#34c759",
+      "accentSelection": "#207936",
+      "accentQuiet": "rgba(52, 199, 89, 0.22)"
+    }
+  },
+  {
+    "id": "teal",
+    "label": "Türkis",
+    "en": "Teal",
+    "swatch": "#30b0c7",
+    "light": {
+      "accent": "#2995a8",
+      "accentText": "#217686",
+      "accentSelection": "#207382",
+      "accentQuiet": "rgba(41, 149, 168, 0.12)"
+    },
+    "dark": {
+      "accent": "#30b0c7",
+      "accentText": "#34b2c8",
+      "accentSelection": "#1f7382",
+      "accentQuiet": "rgba(48, 176, 199, 0.22)"
+    }
+  },
+  {
+    "id": "graphite",
+    "label": "Graphit",
+    "en": "Graphite",
+    "swatch": "#6e6e73",
+    "light": {
+      "accent": "#6e6e73",
+      "accentText": "#6a6a6f",
+      "accentSelection": "#6a6a6f",
+      "accentQuiet": "rgba(110, 110, 115, 0.12)"
+    },
+    "dark": {
+      "accent": "#6e6e73",
+      "accentText": "#96969a",
+      "accentSelection": "#6a6a6f",
+      "accentQuiet": "rgba(110, 110, 115, 0.22)"
+    }
+  }
+]

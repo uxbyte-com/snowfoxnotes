@@ -1,0 +1,743 @@
+/* Narrower screens, phones, fingers instead of a mouse – after the areas, so these win. */
+
+/*
+ * Tablets upright: the list's plus button and the editor's toolbar take the
+ * bottom edge – the assistant waits right above them, centred on the plus.
+ */
+@media (max-width: 860px) {
+  .ai-fab {
+    right: max(18px, var(--safe-right));
+    bottom: calc(max(16px, var(--safe-bottom)) + 64px);
+  }
+
+  /* With the cursor in a table its row of tools comes on top. */
+  :root:has(.editor__toolbar--table:not([hidden])) .ai-fab {
+    bottom: calc(max(16px, var(--safe-bottom)) + 109px);
+  }
+}
+
+/* Phone: the three columns become a stack */
+@media (max-width: 860px) {
+  :root {
+    /* Defined once: the drawer is this wide, the content shifts this far. */
+    --drawer-width: min(84%, 320px);
+    --drawer-shift: 0.22;
+  }
+
+  /*
+   * iOS colors the status bar of an installed app according to the background
+   * of the <body> – not according to `theme-color` as Chrome does. On a phone
+   * the layer covers the whole area anyway, so body and frame get the same
+   * color as it. Otherwise a grey stripe sits above the white app.
+   */
+  body,
+  .app,
+  .signin {
+    background: var(--bg-editor);
+  }
+
+  .app {
+    grid-template-columns: 100%;
+    grid-template-rows: 100%;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  /* No floating cards here: every column is a full-bleed layer of the stack. */
+  .app > .pane {
+    grid-area: 1 / 1;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--bg-editor);
+    transition:
+      transform 0.34s var(--ease-ios),
+      opacity 0.34s var(--ease-ios);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-right: none;
+  }
+
+  /*
+   * The notebooks lie as a drawer above the list instead of as a separate
+   * layer in the stack. It follows the finger via `--drawer` (0 … 1).
+   */
+  .app > .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--drawer-width);
+    z-index: 60;
+    transform: translateX(-100%);
+    /* The shadow slides in too – otherwise it would cling to the closed edge. */
+    box-shadow: none;
+    transition:
+      transform 0.32s var(--ease-ios),
+      box-shadow 0.32s var(--ease-ios);
+    background: var(--bg-editor);
+    border-right: 0.5px solid var(--separator);
+  }
+
+  .app > .sidebar[data-open='true'],
+  .app[data-drawing] > .sidebar {
+    box-shadow: 6px 0 28px rgba(0, 0, 0, 0.24);
+  }
+
+  .app > .sidebar[data-open='true'] {
+    transform: none;
+  }
+
+  .app[data-drawing] > .sidebar {
+    transition: none;
+    transform: translateX(calc(-100% + var(--drawer, 0) * 100%));
+  }
+
+  /*
+   * This surface only catches touches and paints nothing. A dimming layer
+   * would also cover the area iOS samples for the status bar – a grey stripe
+   * would then sit above the white app whenever the drawer is open. The depth
+   * comes from the motion instead: the layer behind moves along, as with
+   * swipe-back.
+   */
+  .drawer-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    pointer-events: none;
+  }
+
+  .app[data-drawer='open'] .drawer-scrim,
+  .app[data-drawing] .drawer-scrim {
+    pointer-events: auto;
+  }
+
+  .app[data-drawer='open'] > .pane:not(.sidebar):not([data-hidden]) {
+    transform: translateX(calc(var(--drawer-width) * var(--drawer-shift)));
+  }
+
+  .app[data-drawing] > .pane:not(.sidebar):not([data-hidden]) {
+    transition: none;
+    transform: translateX(calc(var(--drawer-width) * var(--drawer-shift) * var(--drawer, 0)));
+  }
+
+  /* The layer underneath moves more slowly – that creates the depth. */
+  .app > .pane[data-hidden='true'],
+  .app > .pane[data-hidden='prev'] {
+    transform: translateX(-22%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .app > .pane[data-hidden='ahead'] {
+    transform: translateX(100%);
+    opacity: 1;
+    pointer-events: none;
+  }
+
+  /*
+   * During the back gesture both layers follow the finger: `--swipe` runs
+   * from 0 to 1. Transitions are off meanwhile so nothing lags behind – on
+   * release they come back and carry the motion to its end.
+   */
+  .app[data-swiping] > .pane {
+    transition: none;
+  }
+
+  .app[data-swiping] > .pane:not([data-hidden]) {
+    transform: translateX(calc(var(--swipe, 0) * 100%));
+    box-shadow: -12px 0 34px rgba(0, 0, 0, 0.24);
+  }
+
+  .app[data-swiping] > .pane[data-hidden='prev'] {
+    transform: translateX(calc(-22% + var(--swipe, 0) * 22%));
+    opacity: var(--swipe, 0);
+  }
+
+  /* Headers: taller, with a large back target */
+  .pane__header {
+    height: 54px;
+    gap: 4px;
+    padding: 0 calc(6px + var(--safe-right)) 0 calc(8px + var(--safe-left));
+  }
+
+  /* In landscape the notch is at the side – the content moves past it. */
+  .sidebar__scroll,
+  .search,
+  .sidebar__footer {
+    padding-left: calc(12px + var(--safe-left));
+    padding-right: calc(12px + var(--safe-right));
+  }
+
+  /* The create button is inset via its margin, not its padding. */
+  .create-button {
+    margin-left: calc(16px + var(--safe-left));
+    margin-right: calc(16px + var(--safe-right));
+  }
+
+  .editor__scroll,
+  .settings__scroll {
+    padding-left: calc(18px + var(--safe-left));
+    padding-right: calc(18px + var(--safe-right));
+  }
+
+  .pane__title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .brand {
+    padding: 14px calc(18px + var(--safe-right)) 16px calc(18px + var(--safe-left));
+  }
+
+  .brand__name {
+    font-size: 18px;
+  }
+
+  .notelist .pane__title {
+    font-size: 20px;
+  }
+
+  .back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    min-height: 44px;
+    padding: 0 8px 0 2px;
+    border-radius: var(--radius-sm);
+    font-size: 17px;
+    color: var(--accent-text);
+  }
+
+  .back-button .icon {
+    font-size: 21px;
+    stroke-width: 2.2;
+  }
+
+  .back-button:active {
+    opacity: 0.5;
+  }
+
+  /* Notebooks */
+  .create-button {
+    min-height: 46px;
+    font-size: 16px;
+  }
+
+  .sidebar__scroll {
+    padding: 0 12px 24px;
+  }
+
+  .row {
+    min-height: 46px;
+    gap: 11px;
+    padding: 8px 10px;
+    border-radius: var(--radius-md);
+    font-size: 16px;
+  }
+
+  .row__icon {
+    font-size: 19px;
+  }
+
+  .row__count {
+    font-size: 15px;
+  }
+
+  .sidebar__section-title,
+  .notelist__group-title {
+    font-size: 12px;
+    padding: 18px 10px 5px;
+  }
+
+  .sidebar__footer {
+    padding: 6px 12px calc(6px + var(--safe-bottom));
+  }
+
+  /* Note list */
+  .search {
+    padding: 0 12px 10px;
+  }
+
+  .notelist__items {
+    padding: 0 0 28px;
+  }
+
+  .note-card {
+    padding: 14px calc(20px + var(--safe-right)) 15px calc(20px + var(--safe-left));
+  }
+
+  /* The circle needs its space here too – otherwise it lies on the text. */
+  .note-card.note-card--choosing {
+    padding-left: 52px;
+  }
+
+  .note-card__title {
+    font-size: 16px;
+  }
+
+  .note-card__preview {
+    font-size: 15px;
+  }
+
+  .note-card__footer,
+  .tag-chip {
+    font-size: 13px;
+  }
+
+  /* Editor: larger base sizes – the reading steps scale them as on the desktop */
+  :root {
+    --reading-base: 17px;
+    --reading-title-base: 27px;
+    --reading-leading: 1.6;
+  }
+
+  .editor__scroll {
+    padding: 18px 18px calc(34vh + var(--kb-inset, 0px));
+    /* While typing, the line should not end up behind the toolbar. */
+    scroll-padding-bottom: calc(var(--kb-inset, 0px) + 76px);
+  }
+
+  .block-handle {
+    display: none;
+  }
+
+  /*
+   * The toolbar sits at the bottom within thumb reach and moves above the
+   * on-screen keyboard as soon as it is up. `position: fixed` refers to the
+   * layer because the shifted neighboring layers establish their own
+   * containing block – exactly right, that way it moves along when swiping.
+   */
+  .editor__toolbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    gap: 3px;
+    padding: 6px max(6px, var(--safe-left)) calc(6px + var(--safe-bottom));
+    border-top: 0.5px solid var(--separator);
+    border-bottom: none;
+    background: var(--bg-elevated);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    backdrop-filter: blur(30px) saturate(180%);
+  }
+
+  :root[data-keyboard='open'] .editor__toolbar {
+    bottom: var(--kb-inset, 0px);
+    padding-bottom: 6px;
+  }
+
+  /*
+   * Otherwise the table row would lie exactly on top of the toolbar – both are
+   * pinned to the bottom here. It therefore moves up by one bar.
+   */
+  .editor__toolbar--table {
+    bottom: calc(45px + var(--safe-bottom));
+    padding-bottom: 6px;
+    z-index: 41;
+  }
+
+  :root[data-keyboard='open'] .editor__toolbar--table {
+    bottom: calc(var(--kb-inset, 0px) + 45px);
+  }
+
+  /*
+   * On a phone the assistant is not a window above the app but a surface of
+   * its own: it covers everything. So there is nothing left beneath it that
+   * could be scrolled by accident – that resolves itself here instead of
+   * being prevented after the fact with locks.
+   *
+   * The bottom edge hangs on the keyboard so the message field sits directly
+   * above it; at the top there is room for the status bar, and the surface is
+   * opaque so the same color shows there as in the rest of the app.
+   */
+  .ai-panel {
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: var(--kb-inset, 0px);
+    width: 100%;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    padding-top: var(--safe-top);
+    border-radius: 0;
+    background: var(--bg-editor);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    /*
+     * It is pulled in from the right: `--chat` runs from 0 (outside) to 1.
+     * While dragging the transition is off so the surface sticks to the finger.
+     */
+    transform: translateX(calc((1 - var(--chat, 1)) * 100%));
+    transition: transform 0.34s var(--ease-ios);
+    animation: none;
+    /* Edge toward the layer behind, like the drawer has on its side. */
+    box-shadow: -6px 0 28px rgba(0, 0, 0, 0.24);
+  }
+
+  /*
+   * And as with the drawer, the layer behind moves along – mirrored, i.e. to
+   * the left. That ties the motion to the finger instead of just sliding one
+   * surface over another.
+   *
+   * The visible level moves, not `.app` itself: the panel lives inside `.app`,
+   * and a transform there would make `.app` the panel's containing block – it
+   * would be shifted along with everything else.
+   */
+  :root[data-chat] .app > .pane:not(.sidebar):not([data-hidden]) {
+    transform: translateX(calc(var(--chat, 0) * var(--drawer-width) * var(--drawer-shift) * -1));
+    transition: transform 0.34s var(--ease-ios);
+  }
+
+  /* Same selector as the shift above – otherwise that rule's transition wins and the level lags behind the finger. */
+  :root[data-chat-drag] .ai-panel,
+  :root[data-chat-drag] .app > .pane:not(.sidebar):not([data-hidden]) {
+    transition: none;
+  }
+
+  /* Above the keyboard no spacing for the home indicator is needed anymore. */
+  :root[data-keyboard='open'] .ai-panel__composer {
+    padding-bottom: 10px;
+  }
+
+  .pdf__zoom-controls {
+    display: none;
+  }
+
+  /* Help: one full-bleed page, the table of contents inline */
+  .help {
+    grid-template-columns: 100%;
+    gap: 0;
+    padding: 0;
+  }
+
+  .help > * {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .help__nav {
+    display: none;
+  }
+
+  .help__phone-header {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding-top: var(--safe-top);
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--separator);
+  }
+
+  .help__toc-inline {
+    display: block;
+    margin: 22px 0 0;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    background: var(--fill-control);
+  }
+
+  .help__toc-inline summary {
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  .help__toc-inline ol {
+    margin: 10px 0 2px;
+  }
+
+  /* Below the sticky header with the way back. */
+  .help-chapter {
+    scroll-margin-top: 52px;
+  }
+
+  .help-article {
+    padding: 24px calc(20px + var(--safe-right)) calc(60px + var(--safe-bottom)) calc(20px + var(--safe-left));
+    font-size: 16.5px;
+  }
+
+  .help-article h1 {
+    font-size: 28px;
+  }
+
+  .help-article h2 {
+    font-size: 23px;
+  }
+
+  .help-table td:first-child {
+    white-space: normal;
+  }
+
+  /* Settings as a stack – full-bleed layers instead of cards */
+  .settings {
+    grid-template-columns: 100%;
+    grid-template-rows: 100%;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .settings > * {
+    grid-area: 1 / 1;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--bg-editor);
+    transition:
+      transform 0.34s var(--ease-ios),
+      opacity 0.34s var(--ease-ios);
+  }
+
+  .settings > [data-hidden='true'] {
+    transform: translateX(-22%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .settings > [data-hidden='ahead'] {
+    transform: translateX(100%);
+    pointer-events: none;
+  }
+
+  .settings__heading {
+    padding: 2px 16px 12px;
+    font-size: 30px;
+  }
+
+  .settings__link {
+    min-height: 56px;
+    padding: 10px 12px;
+  }
+
+  .settings__link-label {
+    font-size: 16px;
+  }
+
+  .settings__link-hint {
+    font-size: 13px;
+  }
+
+  .settings__link-icon {
+    font-size: 21px;
+  }
+}
+
+/* Finger instead of mouse: larger targets, no sticky hover states */
+@media (pointer: coarse) {
+  .icon-button {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+  }
+
+  .tool {
+    min-width: 42px;
+    height: 42px;
+    padding: 0 9px;
+    border-radius: var(--radius-md);
+    font-size: 19px;
+  }
+
+  .tool__divider {
+    height: 24px;
+  }
+
+  /* Without a pointer there is no hover – the three dots are always shown. */
+  .row__more {
+    display: inline-flex;
+    width: 34px;
+    height: 34px;
+    margin-right: -4px;
+    font-size: 17px;
+  }
+
+  .disclosure {
+    width: 28px;
+    height: 28px;
+    margin-left: -6px;
+    font-size: 12px;
+  }
+
+  .text-button {
+    min-height: 42px;
+    padding: 8px 12px;
+    font-size: 15px;
+  }
+
+  .button {
+    padding: 13px 16px;
+    font-size: 16px;
+  }
+
+  .menu__item,
+  .folder-choice__item {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 15px;
+  }
+
+  .segmented__option {
+    padding: 10px 8px;
+    font-size: 15px;
+  }
+
+  .accent-swatch {
+    width: 34px;
+    height: 34px;
+  }
+
+  .menu__color {
+    width: 26px;
+    height: 26px;
+  }
+
+  .tag-chip--editable {
+    padding: 5px 5px 5px 12px;
+    font-size: 14px;
+  }
+
+  .tag-chip__remove {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+
+  .tag-input {
+    width: 16ch;
+  }
+
+  .ProseMirror ul[data-type='taskList'] input[type='checkbox'] {
+    width: 22px;
+    height: 22px;
+  }
+
+  .voice__cancel,
+  .voice__stop,
+  .ai-panel__mic {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ai-suggestion {
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+
+  /*
+   * iOS zooms in on inputs below 16 px on focus and the page shifts.
+   * That is why they are at least that large throughout here.
+   */
+  .search__input,
+  .field__input,
+  .rename-input,
+  .tag-input,
+  .ai-panel__input,
+  .invite-code {
+    font-size: 16px;
+  }
+
+  .search__field {
+    padding: 9px 12px;
+  }
+
+  .field__input {
+    padding: 12px 14px;
+  }
+}
+
+/*
+ * Hover states stick after tapping – on touch show the press instead. The
+ * **selected** row is excluded: after tapping it is always "hovered" as well,
+ * and without a background its white text would sit on white – the row would
+ * be invisible.
+ */
+@media (hover: none) {
+  .row:hover:not(.row--active),
+  .note-card:hover:not(.note-card--active),
+  .icon-button:hover,
+  .row__more:hover,
+  .trashed-folder:hover,
+  .backlinks__item:hover,
+  .settings__link:hover:not(.settings__link--on),
+  .back-button--always:hover {
+    background: none;
+  }
+
+  .text-button:hover,
+  .tool:hover,
+  .ai-panel__mic:hover:not(:disabled) {
+    background: none;
+    color: var(--text-secondary);
+  }
+
+  .segmented__option:hover {
+    color: var(--text-secondary);
+  }
+
+  .menu__item:hover,
+  .slash-menu__item:hover,
+  .ai-suggestion:hover {
+    background: none;
+    color: var(--text-primary);
+  }
+
+  .slash-menu__item:hover .slash-menu__hint,
+  .slash-menu__item:hover .slash-menu__icon {
+    color: var(--text-secondary);
+  }
+
+  .menu__item--danger:hover {
+    background: none;
+    color: var(--danger);
+  }
+
+  .ProseMirror .note-link:hover {
+    background: var(--accent-quiet);
+    color: var(--accent-text);
+  }
+
+  .menu__color:hover,
+  .accent-swatch:hover,
+  .ai-fab:hover,
+  .plus-fab:hover {
+    transform: none;
+  }
+
+  /* Feedback comes on press instead of on hover */
+  .row:active,
+  .note-card:active,
+  .menu__item:active,
+  .slash-menu__item:active,
+  .ai-suggestion:active,
+  .settings__link:active,
+  .trashed-folder:active {
+    background: var(--fill-active);
+  }
+
+  .row--active:active,
+  .note-card--active:active {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+
+  .settings__link--on:active {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+
+  .tool:active,
+  .text-button:active {
+    background: var(--fill-hover);
+    color: var(--text-primary);
+  }
+
+  .create-button:hover {
+    filter: none;
+  }
+}

@@ -1,0 +1,1020 @@
+/* Column 2 – the note list, search, inbox, media library and trash. */
+
+/* Column 2 – note list */
+.notelist {
+  position: relative;
+  padding-top: var(--safe-top);
+}
+
+/* The list's header carries the view's name large and its tools as plain icons. */
+.notelist > .pane__header {
+  height: 64px;
+  padding: 0 12px 0 20px;
+  gap: 4px;
+  border-bottom: 1px solid var(--separator);
+}
+
+.notelist .pane__title {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.notelist > .pane__header .icon-button {
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+}
+
+.notelist > .pane__header .icon-button--quiet {
+  color: var(--text-primary);
+}
+
+.search {
+  position: relative;
+  flex: none;
+  padding: 14px 16px 6px;
+}
+
+.search__field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--separator-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 17px;
+  transition:
+    border-color 0.14s var(--ease-ios),
+    box-shadow 0.14s var(--ease-ios);
+}
+
+.search__field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-quiet);
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  outline: none;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.search__input::placeholder {
+  color: var(--text-secondary);
+}
+
+/* The field brings its own clear button – the browser's would be a second one. */
+.search__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.notelist__group-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  padding: 16px 20px 6px;
+  margin: 0;
+}
+
+/*
+ * Several notes at once.
+ *
+ * The circle sits on the left of the card and pushes the text a little to the
+ * right – the same movement as in Mail. The bar at the bottom carries the
+ * actions and keeps its distance from the home indicator.
+ */
+.note-card__choice {
+  position: absolute;
+  left: 18px;
+  /* Level with the first line, not centered: cards have different heights. */
+  top: 16px;
+  width: 21px;
+  height: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--separator-strong, var(--separator));
+  border-radius: 50%;
+  color: #fff;
+  font-size: 12px;
+}
+
+.note-card__choice--on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.note-card.note-card--choosing {
+  position: relative;
+  /* Doubled class name because the base rule for .note-card comes further down. */
+  padding-left: 52px;
+}
+
+.bulkbar {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 6px 8px calc(6px + var(--safe-bottom));
+  border-top: 0.5px solid var(--separator);
+  background: var(--bg-elevated);
+}
+
+.bulkbar__action {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 46px;
+  padding: 5px 3px;
+  border-radius: var(--radius-md);
+  font-size: 11px;
+  color: var(--accent);
+  transition: background 0.12s var(--ease-ios);
+}
+
+.bulkbar__action .icon {
+  font-size: 18px;
+}
+
+.bulkbar__action:hover {
+  background: var(--fill-hover);
+}
+
+.bulkbar__action:disabled {
+  color: var(--text-tertiary);
+  opacity: 0.6;
+}
+
+.bulkbar__action--danger {
+  color: var(--danger);
+}
+
+/* Matches in the list. Strong enough to find, calm enough to read. */
+.match {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+/* Hint shown while dragging files over the list. */
+.notelist__drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 12px 0;
+  padding: 10px;
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--accent-quiet);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* The trash says that it empties itself – silent deletion is alarming. */
+.notelist__hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 16px 2px;
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+
+.notelist__hint .icon {
+  flex: none;
+  font-size: 13px;
+}
+
+.note-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 14px 20px 15px;
+  transition: background 0.12s var(--ease-ios);
+}
+
+/* Hairlines between the notes, across the whole card. */
+.note-card + .note-card::before,
+.note-card--separated::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--separator);
+}
+
+.note-card:hover {
+  background: var(--fill-hover);
+}
+
+.note-card--active,
+.note-card--active:hover {
+  background: var(--accent-quiet);
+}
+
+.notelist__items {
+  padding: 0 0 20px;
+}
+
+.note-card__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.note-card__title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.note-card__title .icon {
+  flex: none;
+  color: var(--text-secondary);
+}
+
+.note-card__title-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-card__date {
+  flex: none;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.note-card__preview {
+  display: block;
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* Folder and labels – the quiet third line. */
+.note-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-top: 7px;
+  font-size: 13px;
+}
+
+.note-card__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: var(--text-secondary);
+}
+
+.note-card__location .icon {
+  flex: none;
+  font-size: 15px;
+}
+
+.note-card__tag {
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.note-card__day {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.note-card__location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+/* Media library: all images as a grid */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  padding: 4px 12px 24px;
+}
+
+.gallery__item {
+  margin: 0;
+  min-width: 0;
+}
+
+.gallery__thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--bg-code);
+  transition: transform 0.12s var(--ease-ios);
+}
+
+.gallery__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery__thumb:active {
+  transform: scale(0.97);
+}
+
+.gallery__thumb:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.gallery__meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.gallery__note,
+.gallery__orphan {
+  display: inline-flex;
+  color: inherit;
+  font: inherit;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gallery__note:hover {
+  color: var(--text-primary);
+}
+
+.gallery__note .icon,
+.gallery__orphan .icon {
+  flex: none;
+  font-size: 12px;
+}
+
+.gallery__orphan {
+  color: var(--text-tertiary);
+}
+
+/* Toggle for the search scope – only appears while searching. */
+.search__scope {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--fill-control);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search__scope[aria-pressed='true'] {
+  background: var(--accent-quiet);
+  color: var(--accent);
+}
+
+.search__scope .icon {
+  flex: none;
+  font-size: 12px;
+}
+
+/*
+ * Inbox: mentions instead of notes.
+ *
+ * Unseen items carry a dot at the edge – stronger than a different font,
+ * calmer than coloring the whole row.
+ */
+.inbox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 10px 16px;
+}
+
+.inbox__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.inbox__item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  border-radius: var(--radius-md);
+  transition: background 0.12s var(--ease-ios);
+}
+
+.inbox__item:hover {
+  background: var(--fill-hover);
+}
+
+.inbox__item--new::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 16px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.inbox__open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 6px 9px 16px;
+  text-align: left;
+}
+
+.inbox__open:disabled {
+  cursor: default;
+}
+
+.inbox__from {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.inbox__from .icon {
+  font-size: 12px;
+}
+
+.inbox__date {
+  margin-left: auto;
+  color: var(--text-tertiary);
+}
+
+.inbox__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inbox__item--new .inbox__title {
+  color: var(--text-primary);
+}
+
+.inbox__excerpt {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.inbox__missing {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+
+.inbox__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 6px 0 0;
+}
+
+/* Attachments in the media library: list instead of grid – a PDF has no preview. */
+.gallery__files {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gallery__file {
+  margin: 0;
+}
+
+.gallery__open {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 13px;
+  text-align: left;
+  transition: background 0.12s var(--ease-ios);
+}
+
+.gallery__open:hover {
+  background: var(--fill-hover);
+}
+
+.gallery__open .icon {
+  flex: none;
+  color: var(--text-secondary);
+}
+
+.gallery__filename {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gallery__size {
+  flex: none;
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery__date {
+  flex: none;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery__remove {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+  margin-right: -4px;
+}
+
+/* Folders in the trash */
+.trashed-folder {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: var(--radius-md);
+}
+
+.trashed-folder:hover {
+  background: var(--fill-hover);
+}
+
+.trashed-folder > .icon {
+  flex: none;
+  font-size: 17px;
+}
+
+.trashed-folder__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.trashed-folder__name {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trashed-folder__meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.trashed-folder .icon-button {
+  width: 26px;
+  height: 26px;
+  font-size: 14px;
+}
+
+/* The last line stays reachable below the button. */
+.notelist--plus .notelist__items {
+  padding-bottom: 92px;
+}
+
+.placeholders {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.placeholders li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.placeholders code {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-code);
+  color: var(--text-primary);
+}
+
+/* Match in the PDF during search */
+.note-card__page {
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.note-card__location.note-card__location--flush {
+  margin-top: 0;
+}
+
+.icon.note-card__location-icon {
+  font-size: 15px;
+  color: var(--folder-color, var(--text-secondary));
+}
+
+/* Einstellungen → Notizen und Start: titles only in the note list. */
+:root[data-list='compact'] .note-card__preview {
+  display: none;
+}
+
+/*
+ * The calendar (note-list/calendar.blade.php): the month on top, what belongs
+ * to the chosen day below. A dot for notes, an accent dot for open tasks, a
+ * hollow one when the day's tasks are all done.
+ */
+.calendar {
+  padding: 4px 12px 10px;
+  border-bottom: 0.5px solid var(--separator);
+}
+
+.calendar__bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 0 6px;
+}
+
+.calendar__month {
+  margin: 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  min-width: 9.5em;
+  text-align: center;
+}
+
+.calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.calendar__weekday {
+  padding: 2px 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.calendar__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 42px;
+  padding: 5px 0 4px;
+  border-radius: var(--radius-sm);
+  font-variant-numeric: tabular-nums;
+  transition: background 0.12s var(--ease-ios);
+}
+
+.calendar__day:hover {
+  background: var(--fill-hover);
+}
+
+.calendar__day--outside {
+  color: var(--text-tertiary);
+}
+
+.calendar__number {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 14px;
+}
+
+.calendar__day--today .calendar__number {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.calendar__day--chosen .calendar__number {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-weight: 600;
+}
+
+.calendar__dots {
+  display: flex;
+  gap: 3px;
+  height: 5px;
+}
+
+.calendar__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+}
+
+.calendar__dot--task {
+  background: var(--accent);
+}
+
+.calendar__dot--done {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--text-tertiary);
+}
+
+.calendar-day {
+  padding-bottom: 24px;
+}
+
+.calendar-day__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 14px 20px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.calendar-day__today {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-quiet);
+  color: var(--accent-text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.calendar-day__actions {
+  display: flex;
+  justify-content: center;
+  padding: 12px 20px 0;
+}
+
+.calendar-tasks {
+  margin: 0;
+  padding: 0 10px;
+  list-style: none;
+}
+
+.calendar-task {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0 6px 0 10px;
+  border-radius: var(--radius-md);
+  transition: background 0.12s var(--ease-ios);
+}
+
+.calendar-task:hover {
+  background: var(--fill-hover);
+}
+
+.calendar-task__box {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 10px 0 0;
+  accent-color: var(--accent);
+}
+
+.calendar-task__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px 0;
+  text-align: left;
+}
+
+.calendar-task__label {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.calendar-task--done .calendar-task__label {
+  color: var(--text-secondary);
+  text-decoration: line-through;
+}
+
+.calendar-task__note {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Month, week, day or agenda – above the bar. */
+.calendar__views {
+  margin: 4px 0 8px;
+}
+
+.calendar__month small,
+.calendar__range {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* Week and agenda: one block per day, its name on top, tasks and notes in short below. */
+.calendar-span {
+  padding: 4px 0 24px;
+}
+
+.calendar-span__day {
+  padding: 10px 0 6px;
+  border-bottom: 0.5px solid var(--separator);
+}
+
+.calendar-span__date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0 14px 4px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.calendar-span__date > button:first-child {
+  text-align: left;
+}
+
+.calendar-span__date > button:first-child:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.calendar-span__day--today .calendar-span__date,
+.calendar-span__day--overdue .calendar-span__date {
+  color: var(--accent-text);
+}
+
+.calendar-span__day--chosen .calendar-span__date > button:first-child {
+  color: var(--text-primary);
+}
+
+.calendar-span__add {
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 0.12s var(--ease-ios);
+}
+
+.calendar-span__day:hover .calendar-span__add,
+.calendar-span__add:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .calendar-span__add {
+    opacity: 1;
+  }
+}
+
+/* An empty day of the week – only its name, so the week stays short. */
+.calendar-span__day--empty {
+  padding-bottom: 4px;
+}
+
+.calendar-span__day--empty .calendar-span__date {
+  font-weight: 400;
+  color: var(--text-tertiary);
+}
+
+.calendar-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% - 20px);
+  margin: 0 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-md);
+  text-align: left;
+  font-size: 14px;
+  transition: background 0.12s var(--ease-ios);
+}
+
+.calendar-entry:hover {
+  background: var(--fill-hover);
+}
+
+.calendar-entry--active,
+.calendar-entry--active:hover {
+  background: var(--accent-quiet);
+}
+
+.calendar-entry__icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--folder-color, var(--text-tertiary));
+}
+
+.calendar-entry__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendar-entry__place {
+  flex: none;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}

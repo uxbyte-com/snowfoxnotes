@@ -1,0 +1,460 @@
+/* The text itself (ProseMirror): headings, lists, tables, code, images, mentions. */
+
+/* Here text is read and written – here selecting is allowed. */
+.ProseMirror,
+input,
+textarea,
+[contenteditable='true'],
+.ai-bubble,
+.dialog__text,
+.probe__blatt {
+  -webkit-touch-callout: default;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* The currently selected match stands out from the others. */
+.ProseMirror .match--active {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Content (ProseMirror) */
+.ProseMirror {
+  outline: none;
+  font-size: calc(var(--reading-base) * var(--reading-scale));
+  line-height: calc(var(--reading-leading) + var(--reading-leading-extra));
+  color: var(--text-primary);
+  padding-top: 14px;
+  caret-color: var(--accent);
+  word-break: break-word;
+}
+
+.ProseMirror > * + * {
+  margin-top: 0.72em;
+}
+
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3 {
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  line-height: 1.28;
+  margin-top: 1.4em;
+}
+
+.ProseMirror h1 {
+  font-size: 1.5em;
+}
+
+.ProseMirror h2 {
+  font-size: 1.26em;
+}
+
+.ProseMirror h3 {
+  font-size: 1.08em;
+}
+
+.ProseMirror p {
+  margin: 0;
+}
+
+.ProseMirror ul,
+.ProseMirror ol {
+  padding-left: 1.35em;
+  margin: 0;
+}
+
+.ProseMirror li + li {
+  margin-top: 0.24em;
+}
+
+.ProseMirror li p {
+  margin: 0;
+}
+
+.ProseMirror ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 0.1em;
+}
+
+.ProseMirror ul[data-type='taskList'] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ProseMirror ul[data-type='taskList'] li > label {
+  flex: none;
+  margin-top: 0.28em;
+  user-select: none;
+}
+
+.ProseMirror ul[data-type='taskList'] li > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.ProseMirror ul[data-type='taskList'] input[type='checkbox'] {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1.5px solid var(--separator-strong);
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  transition:
+    background 0.15s var(--ease-ios),
+    border-color 0.15s var(--ease-ios);
+}
+
+.ProseMirror ul[data-type='taskList'] input[type='checkbox']:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.ProseMirror ul[data-type='taskList'] input[type='checkbox']:checked::after {
+  content: '';
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.ProseMirror ul[data-type='taskList'] li[data-checked='true'] > div {
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+}
+
+:root[data-links='underline'] .ProseMirror a,
+:root[data-links='underline'] .help-article a {
+  border-bottom: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+/*
+ * Tables in the text.
+ *
+ * The wrapper comes from prosemirror-tables and may scroll: on a phone three
+ * columns would otherwise not fit the width, and a table that pushes the text
+ * apart is worse than one you have to swipe.
+ */
+.ProseMirror .tableWrapper {
+  overflow-x: auto;
+  margin: 14px 0;
+}
+
+.ProseMirror table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  min-width: 340px;
+  font-size: 0.95em;
+}
+
+.ProseMirror th,
+.ProseMirror td {
+  position: relative;
+  min-width: 80px;
+  padding: 7px 10px;
+  border: 0.5px solid var(--separator-strong);
+  vertical-align: top;
+  text-align: left;
+}
+
+.ProseMirror th {
+  background: var(--fill-control);
+  font-weight: 600;
+}
+
+.ProseMirror th > *,
+.ProseMirror td > * {
+  margin: 0;
+}
+
+/* Selected cells – prosemirror-tables assigns the class. */
+.ProseMirror .selectedCell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent-quiet);
+  pointer-events: none;
+}
+
+/* Handle for widening a column. */
+.ProseMirror .column-resize-handle {
+  position: absolute;
+  right: -1px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.ProseMirror.resize-cursor {
+  cursor: col-resize;
+}
+
+/*
+ * Attachment in the text: a chip with paper clip, name and size.
+ *
+ * The clip comes as a background image, not as an SVG in the document –
+ * ProseMirror builds its nodes with createElement, and an <svg> created that
+ * way would end up in the wrong namespace and stay invisible.
+ */
+.note-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 3px 10px 3px 26px;
+  border-radius: 999px;
+  background: var(--fill-control)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18.4 11.4l-6.7 6.7a4.2 4.2 0 0 1-6-6l7-7a2.8 2.8 0 0 1 4 4l-7 7a1.4 1.4 0 0 1-2-2l6.3-6.3'/%3E%3C/svg%3E")
+    no-repeat 7px center / 14px 14px;
+  color: var(--text-primary);
+  font-size: 0.94em;
+  text-decoration: none;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+
+.note-file:hover {
+  background-color: var(--fill-hover);
+}
+
+/* The chip conveys its clickability itself – link blue would be redundant. */
+.ProseMirror a.note-file,
+.note-file:visited {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.ProseMirror .note-file.ProseMirror-selectednode {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* Not yet synced or cleaned up: visible, but faded. */
+.note-file[data-missing] {
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+}
+
+/* Images in notes */
+.note-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  background: var(--bg-code);
+}
+
+.note-image[data-missing] {
+  min-height: 120px;
+  border: 1px dashed var(--separator-strong);
+}
+
+.ProseMirror .note-image.ProseMirror-selectednode {
+  outline: 2px solid var(--accent);
+}
+
+.ProseMirror blockquote {
+  margin: 0;
+  padding-left: 1em;
+  border-left: 3px solid var(--separator-strong);
+  color: var(--text-secondary);
+}
+
+/* Blocks to reveal (editor/extensions/spoiler.ts): a card, the toggle in front of the visible line. */
+.ProseMirror .spoiler {
+  display: flex;
+  gap: 4px;
+  align-items: flex-start;
+  margin: 0.7em 0;
+  padding: 6px 12px 6px 4px;
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-md);
+  background: var(--fill-control);
+}
+
+/* The node view wraps visible line and hidden part in one element. */
+.ProseMirror .spoiler > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.spoiler__toggle {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+}
+
+.spoiler__toggle:hover {
+  background: var(--fill-hover);
+  color: var(--text-primary);
+}
+
+.spoiler__toggle svg {
+  transition: transform 0.18s var(--ease-ios);
+}
+
+.spoiler.is-open > .spoiler__toggle svg {
+  transform: rotate(90deg);
+}
+
+.ProseMirror .spoiler summary {
+  display: block;
+  padding: 4px 0;
+  font-weight: 600;
+}
+
+.ProseMirror .spoiler summary:has(> .ProseMirror-trailingBreak:only-child)::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.ProseMirror .spoiler [data-type='detailsContent'] {
+  margin: 4px 0 4px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--separator-strong);
+}
+
+.ProseMirror .spoiler [data-type='detailsContent'] > :first-child {
+  margin-top: 0;
+}
+
+.ProseMirror .spoiler [data-type='detailsContent'] > :last-child {
+  margin-bottom: 0;
+}
+
+.ProseMirror code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--bg-code);
+  padding: 0.12em 0.36em;
+  border-radius: 5px;
+}
+
+.ProseMirror pre {
+  background: var(--bg-code);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  line-height: 1.5;
+}
+
+.ProseMirror pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.ProseMirror hr {
+  border: none;
+  height: 0.5px;
+  background: var(--separator-strong);
+  margin: 1.6em 0;
+}
+
+.ProseMirror a {
+  color: var(--accent-text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-quiet);
+  cursor: pointer;
+}
+
+.ProseMirror .note-link,
+.note-link {
+  display: inline;
+  color: var(--accent-text);
+  text-decoration: none;
+  border-bottom: none;
+  background: var(--accent-quiet);
+  border-radius: 5px;
+  padding: 0.05em 0.32em;
+  cursor: pointer;
+  white-space: normal;
+}
+
+.ProseMirror .note-link:hover {
+  background: var(--accent-selection);
+  color: var(--text-on-accent);
+}
+
+.ProseMirror .note-link--missing {
+  color: var(--text-secondary);
+  background: var(--fill-control);
+  text-decoration: line-through;
+  cursor: default;
+}
+
+.ProseMirror .note-link--missing:hover {
+  background: var(--fill-control);
+  color: var(--text-secondary);
+}
+
+.ProseMirror mark {
+  background: rgba(255, 214, 10, 0.42);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0.05em 0.15em;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--text-secondary);
+}
+
+.ProseMirror-selectednode {
+  outline: 2px solid var(--accent);
+  border-radius: 4px;
+}
+
+/* A mentioned person in the text. */
+.mention {
+  display: inline;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--accent-quiet);
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ProseMirror a.mention {
+  color: var(--accent);
+}
+
+/* Where the text can be changed, a click on the person offers someone else (editor/mention-edit.ts). */
+.ProseMirror[contenteditable='true'] a.mention {
+  cursor: pointer;
+}
+
+.ProseMirror[contenteditable='true'] a.mention:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.ProseMirror .mention.ProseMirror-selectednode {
+  box-shadow: 0 0 0 2px var(--accent);
+}

@@ -1,0 +1,468 @@
+{
+    "format": "snowfox-vorlagen",
+    "version": 1,
+    "id": "snowfox.grundausstattung",
+    "name": "Grundausstattung",
+    "description": "Die Vorlagen, die mit Snowfox Notes kommen.",
+    "author": "Snowfox Notes",
+    "templates": [
+        {
+            "key": "tagebuch",
+            "name": "Tagebuch",
+            "description": "Ein Eintrag pro Tag: Stimmung, Dankbarkeit, was war – und versteckte Fragen für Tage, an denen nichts kommt.",
+            "category": "Journaling",
+            "folder": "Journal/{{jahr}}",
+            "title": "{{wochentag}}, {{datum}}",
+            "tags": [
+                "journal"
+            ],
+            "markdown": "**Stimmung**: /10 · **Energie**: /10 · **Schlaf**: h\n\n## Drei Dinge, für die ich dankbar bin\n\n1. \n2. \n3. \n\n## Was heute war\n\n\n\n## Was mich beschäftigt\n\n\n\n> [!spoiler]- Fragen, wenn dir nichts einfällt\n> - Worüber habe ich heute gelacht?\n> - Was hat mich Kraft gekostet – und was hat mir Kraft gegeben?\n> - Was habe ich heute gelernt, über die Welt oder über mich?\n> - Was würde ich anders machen, wenn ich den Tag noch einmal hätte?\n> - Wem könnte ich morgen eine Freude machen?\n\n## Morgen will ich\n\n- [ ] "
+        },
+        {
+            "key": "tagesplan",
+            "name": "Tagesplanung",
+            "description": "Die drei wichtigsten Dinge zuerst, dann der Tag in Stunden – und abends ein kurzer Blick zurück.",
+            "category": "Journaling",
+            "title": "Plan für {{wochentag}}, {{datum}}",
+            "tags": [
+                "plan"
+            ],
+            "markdown": "## Die drei wichtigsten Dinge\n\nWenn nur das klappt, war es ein guter Tag.\n\n- [ ] \n- [ ] \n- [ ] \n\n## Der Tag\n\n| Zeit | Was |\n| --- | --- |\n| 08:00 |  |\n| 09:00 |  |\n| 10:00 |  |\n| 11:00 |  |\n| 12:00 | Mittag |\n| 13:00 |  |\n| 14:00 |  |\n| 15:00 |  |\n| 16:00 |  |\n| 17:00 |  |\n\n## Nebenbei erledigen\n\n- [ ] \n- [ ] \n\n## Notizen\n\n\n\n## Am Abend\n\n- **Geschafft**:\n- **Auf morgen verschoben**:\n- **Das nehme ich mit**: "
+        },
+        {
+            "key": "wochenrueckblick",
+            "name": "Wochenrückblick",
+            "description": "Einmal pro Woche: was war, was bleibt, welche Gewohnheiten gehalten haben – und die Erinnerung an den nächsten Rückblick.",
+            "category": "Journaling",
+            "folder": "Journal/{{jahr}}",
+            "title": "Woche {{kw}} – Rückblick",
+            "tags": [
+                "journal",
+                "woche"
+            ],
+            "markdown": "**{{datum-6}} bis {{datum}}** · **Die Woche in einer Zahl**: /10\n\n## Höhepunkte\n\n- \n- \n\n## Geschafft\n\n- [x] \n\n## Was nicht geklappt hat – und warum\n\n\n\n## Was ich gelernt habe\n\n\n\n## Gewohnheiten\n\n| Gewohnheit | Mo | Di | Mi | Do | Fr | Sa | So |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Bewegung |  |  |  |  |  |  |  |\n| Lesen |  |  |  |  |  |  |  |\n| Früh schlafen |  |  |  |  |  |  |  |\n\n## Nächste Woche\n\n**Das Wichtigste**:\n\n- [ ] \n- [ ] \n- [ ] Wochenrückblick schreiben >{{iso+7}}"
+        },
+        {
+            "key": "monatsrueckblick",
+            "name": "Monatsrückblick",
+            "description": "Der Monat in einem Satz, ein paar Zahlen, die schönsten Momente und wie es mit den Zielen steht.",
+            "category": "Journaling",
+            "folder": "Journal/{{jahr}}",
+            "title": "{{monat}} {{jahr}} – Rückblick",
+            "tags": [
+                "journal",
+                "monat"
+            ],
+            "markdown": "## Der Monat in einem Satz\n\n\n\n## In Zahlen\n\n| Was | Wie viel |\n| --- | --- |\n| Bücher gelesen |  |\n| Sport, Einheiten |  |\n| Abende ohne Bildschirm |  |\n| Gespart |  |\n\n## Die schönsten Momente\n\n- \n- \n- \n\n## Was ich losgelassen habe\n\n\n\n## Meine Ziele\n\n| Ziel | Wie weit | Nächster Schritt |\n| --- | --- | --- |\n|  |  |  |\n|  |  |  |\n\n## Im nächsten Monat\n\n- [ ] \n- [ ] \n- [ ] Monatsrückblick schreiben >{{iso+30}}"
+        },
+        {
+            "key": "jahresziele",
+            "name": "Jahresziele",
+            "description": "Ziele für jeden Lebensbereich, mit Grund und erstem Schritt – und drei Termine im Kalender, um nachzusehen.",
+            "category": "Journaling",
+            "folder": "Journal/{{jahr}}",
+            "title": "Ziele {{jahr}}",
+            "tags": [
+                "ziele"
+            ],
+            "markdown": "## Mein Jahr in einem Wort\n\n\n\n## Ziele\n\n| Bereich | Ziel | Warum es mir wichtig ist | Erster Schritt | Bis |\n| --- | --- | --- | --- | --- |\n| Gesundheit |  |  |  |  |\n| Arbeit |  |  |  |  |\n| Menschen |  |  |  |  |\n| Geld |  |  |  |  |\n| Lernen |  |  |  |  |\n| Freizeit |  |  |  |  |\n\n## Woran ich am Ende merke, dass es ein gutes Jahr war\n\n\n\n## Was ich nicht mehr tun will\n\n- \n\n## Nachsehen\n\n- [ ] Ziele ansehen – nach drei Monaten >{{iso+91}}\n- [ ] Ziele ansehen – Halbzeit >{{iso+182}}\n- [ ] Ziele ansehen – nach neun Monaten >{{iso+273}}"
+        },
+        {
+            "key": "gewohnheiten",
+            "name": "Gewohnheiten",
+            "description": "Vier Wochen, vier Gewohnheiten, ein Haken pro Tag – und Platz für das, was geholfen hat.",
+            "category": "Journaling",
+            "folder": "Journal/{{jahr}}",
+            "title": "Gewohnheiten ab {{datum}}",
+            "tags": [
+                "gewohnheiten"
+            ],
+            "markdown": "Ein ✓ in die Zelle, wenn es geklappt hat. Die Gewohnheiten links kannst du umbenennen.\n\n## Woche 1 · ab {{datum-kurz}}\n\n| Gewohnheit | Mo | Di | Mi | Do | Fr | Sa | So |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Zwei Liter trinken |  |  |  |  |  |  |  |\n| Spazieren gehen |  |  |  |  |  |  |  |\n| 20 Minuten lesen |  |  |  |  |  |  |  |\n| Kein Handy nach 22 Uhr |  |  |  |  |  |  |  |\n\n## Woche 2 · ab {{datum-kurz+7}}\n\n| Gewohnheit | Mo | Di | Mi | Do | Fr | Sa | So |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Zwei Liter trinken |  |  |  |  |  |  |  |\n| Spazieren gehen |  |  |  |  |  |  |  |\n| 20 Minuten lesen |  |  |  |  |  |  |  |\n| Kein Handy nach 22 Uhr |  |  |  |  |  |  |  |\n\n## Woche 3 · ab {{datum-kurz+14}}\n\n| Gewohnheit | Mo | Di | Mi | Do | Fr | Sa | So |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Zwei Liter trinken |  |  |  |  |  |  |  |\n| Spazieren gehen |  |  |  |  |  |  |  |\n| 20 Minuten lesen |  |  |  |  |  |  |  |\n| Kein Handy nach 22 Uhr |  |  |  |  |  |  |  |\n\n## Woche 4 · ab {{datum-kurz+21}}\n\n| Gewohnheit | Mo | Di | Mi | Do | Fr | Sa | So |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Zwei Liter trinken |  |  |  |  |  |  |  |\n| Spazieren gehen |  |  |  |  |  |  |  |\n| 20 Minuten lesen |  |  |  |  |  |  |  |\n| Kein Handy nach 22 Uhr |  |  |  |  |  |  |  |\n\n## Was geholfen hat\n\n\n\n- [ ] Bilanz ziehen: Was bleibt? >{{iso+28}}"
+        },
+        {
+            "key": "meeting",
+            "name": "Meeting-Protokoll",
+            "description": "Ziel, Tagesordnung, Beschlüsse – und Aufgaben, die gleich mit Termin im Kalender stehen.",
+            "category": "Arbeit",
+            "title": "Meeting {{datum}}",
+            "tags": [
+                "meeting"
+            ],
+            "markdown": "**Wann**: {{wochentag}}, {{datum}}, {{zeit}} Uhr\n\n**Dabei**:\n\n**Protokoll**:\n\n## Ziel des Termins\n\nWas soll am Ende feststehen?\n\n## Tagesordnung\n\n1. \n2. \n3. \n\n## Notizen\n\n\n\n## Beschlüsse\n\n- \n\n## Aufgaben\n\n- [ ] Wer: was >{{iso+7}}\n- [ ] Wer: was >{{iso+7}}\n\n## Offen geblieben\n\n- \n\n**Nächster Termin**: "
+        },
+        {
+            "key": "einszueins",
+            "name": "1:1-Gespräch",
+            "description": "Für regelmäßige Gespräche unter vier Augen: Befinden, Themen beider Seiten, Feedback, Entwicklung, Vereinbartes.",
+            "category": "Arbeit",
+            "title": "1:1 {{datum}}",
+            "tags": [
+                "gespräch"
+            ],
+            "markdown": "**Mit**:\n\n## Wie geht es dir gerade?\n\n\n\n## Seit dem letzten Mal\n\n- [ ] Das Vereinbarte vom letzten Mal durchgehen\n\n## Deine Themen\n\n- \n\n## Meine Themen\n\n- \n\n## Feedback\n\n**Was gut läuft**:\n\n**Was besser werden kann**:\n\n## Entwicklung\n\nWohin willst du – und was brauchst du dafür?\n\n\n\n## Vereinbart\n\n- [ ] \n- [ ] Nächstes Gespräch vorbereiten >{{iso+14}}"
+        },
+        {
+            "key": "entscheidung",
+            "name": "Entscheidung",
+            "description": "Eine Entscheidung sauber festhalten: die Frage, die Optionen mit Für und Wider, warum – und wann man nachsieht, ob sie trägt.",
+            "category": "Arbeit",
+            "title": "Entscheidung {{datum}}",
+            "tags": [
+                "entscheidung"
+            ],
+            "markdown": "**Stand**: offen\n\n**Entscheidet**:\n\n**Bis**: {{datum+7}}\n\n## Die Frage\n\nIn einem Satz: Was ist zu entscheiden?\n\n## Warum jetzt?\n\n\n\n## Die Möglichkeiten\n\n| Möglichkeit | Dafür | Dagegen | Aufwand |\n| --- | --- | --- | --- |\n| A |  |  |  |\n| B |  |  |  |\n| Nichts tun |  |  |  |\n\n## Entschieden\n\nWir machen …, weil …\n\n## Was daraus folgt\n\n- \n\n## Nachsehen\n\n- [ ] Hat sich die Entscheidung bewährt? >{{iso+90}}"
+        },
+        {
+            "key": "retro",
+            "name": "Retrospektive",
+            "description": "Gut, schlecht, überraschend – Maßnahmen mit Wer und Bis, und versteckte Fragen für die Moderation.",
+            "category": "Arbeit",
+            "title": "Retro {{datum}}",
+            "tags": [
+                "retro"
+            ],
+            "markdown": "**Zeitraum**: {{datum-14}} bis {{datum}}\n\n**Dabei**:\n\n## Was aus dem letzten Mal geworden ist\n\n- [ ] \n\n## Was lief gut?\n\n- \n\n## Was lief nicht gut?\n\n- \n\n## Was hat uns überrascht?\n\n- \n\n## Ideen\n\n- \n\n## Maßnahmen\n\n| Was | Wer | Bis |\n| --- | --- | --- |\n|  |  |  |\n|  |  |  |\n\n- [ ] Maßnahmen in der nächsten Retro ansehen >{{iso+14}}\n\n> [!spoiler]- Fragen für die Moderation\n> - Was würden wir genau so wieder machen?\n> - Wo haben wir Zeit verloren?\n> - Was hat uns gebremst, das wir selbst ändern können?\n> - Wem wollen wir danken?"
+        },
+        {
+            "key": "projekt",
+            "name": "Projekt",
+            "description": "Ein Ordner pro Projekt: Steckbrief mit Zeitplan als Diagramm, Aufgaben mit Terminen, Entscheidungen, Ideen und das Kick-off-Protokoll.",
+            "category": "Arbeit",
+            "folder": "Neues Projekt",
+            "structure": {
+                "folders": [
+                    {
+                        "path": [],
+                        "icon": "folder"
+                    },
+                    {
+                        "path": [
+                            "Protokolle"
+                        ],
+                        "icon": "notes"
+                    }
+                ],
+                "notes": [
+                    {
+                        "key": "steckbrief",
+                        "path": [],
+                        "title": "Steckbrief",
+                        "tags": [
+                            "projekt"
+                        ],
+                        "markdown": "**Ziel**:\n\n**Warum**:\n\n**Fertig ist es, wenn**:\n\n**Start**: {{datum}} · **Ende geplant**: {{datum+56}}\n\n## Wer dabei ist\n\n| Rolle | Wer |\n| --- | --- |\n| Verantwortlich |  |\n| Mitarbeit |  |\n| Entscheidet mit |  |\n\n## Zeitplan\n\n```mermaid\ngantt\n    dateFormat YYYY-MM-DD\n    axisFormat %d.%m.\n    section Projekt\n    Kick-off      :milestone, {{iso}}, 0d\n    Planen        :planen, {{iso}}, 14d\n    Umsetzen      :umsetzen, after planen, 35d\n    Abschließen   :after umsetzen, 7d\n```\n\n## Meilensteine\n\n| Meilenstein | Bis | Erledigt |\n| --- | --- | --- |\n| Plan steht | {{datum+14}} | nein |\n| Erste Fassung | {{datum+35}} | nein |\n| Abschluss | {{datum+56}} | nein |\n\n## Risiken\n\n| Risiko | Wie wahrscheinlich | Was wir tun |\n| --- | --- | --- |\n|  |  |  |\n\nWeiter: [[aufgaben|Aufgaben]] · [[entscheidungen|Entscheidungen]] · [[ideen|Ideen und Parkplatz]] · [[kickoff|Kick-off]]"
+                    },
+                    {
+                        "key": "aufgaben",
+                        "path": [],
+                        "title": "Aufgaben",
+                        "tags": [
+                            "projekt"
+                        ],
+                        "markdown": "Mit Termin stehen sie im Kalender – ein Klick auf den Tag verschiebt ihn.\n\n## Jetzt\n\n- [ ] Kick-off vorbereiten >{{iso+2}}\n- [ ] Plan mit allen abstimmen >{{iso+14}}\n\n## Als Nächstes\n\n- [ ] \n- [ ] \n\n## Später\n\n- [ ] \n\n## Erledigt\n\n- [x] Projekt angelegt\n\nZurück zum [[steckbrief|Steckbrief]]"
+                    },
+                    {
+                        "key": "entscheidungen",
+                        "path": [],
+                        "title": "Entscheidungen",
+                        "tags": [
+                            "projekt"
+                        ],
+                        "markdown": "Was entschieden wurde und warum – damit in drei Monaten niemand rätselt.\n\n| Wann | Entscheidung | Warum | Wer |\n| --- | --- | --- | --- |\n| {{datum-kurz}} | Projekt gestartet |  |  |\n|  |  |  |  |\n\nZurück zum [[steckbrief|Steckbrief]]"
+                    },
+                    {
+                        "key": "ideen",
+                        "path": [],
+                        "title": "Ideen und Parkplatz",
+                        "tags": [
+                            "projekt"
+                        ],
+                        "markdown": "Gute Gedanken, die gerade nicht dran sind. Einmal im Monat durchsehen.\n\n## Ideen\n\n- \n\n## Geparkt\n\n- \n\n- [ ] Parkplatz durchsehen >{{iso+30}}"
+                    },
+                    {
+                        "key": "kickoff",
+                        "path": [
+                            "Protokolle"
+                        ],
+                        "title": "Kick-off {{datum}}",
+                        "tags": [
+                            "projekt",
+                            "meeting"
+                        ],
+                        "markdown": "**Dabei**:\n\n## Tagesordnung\n\n1. Ziel und Rahmen – siehe [[steckbrief|Steckbrief]]\n2. Wer macht was\n3. Zeitplan und Meilensteine\n4. Risiken\n5. Wie wir zusammenarbeiten\n\n## Notizen\n\n\n\n## Beschlüsse\n\n- \n\n## Nächste Schritte\n\n- [ ] Wer: was >{{iso+7}}"
+                    }
+                ]
+            }
+        },
+        {
+            "key": "sprint",
+            "name": "Sprint",
+            "description": "Ein Ordner pro Sprint: Planung mit Kapazität und Backlog, Daily-Notizen, Review und Retro – verknüpft, mit Terminen.",
+            "category": "Arbeit",
+            "folder": "Sprint KW {{kw}}",
+            "structure": {
+                "folders": [
+                    {
+                        "path": [],
+                        "icon": "clock"
+                    }
+                ],
+                "notes": [
+                    {
+                        "key": "planung",
+                        "path": [],
+                        "title": "Sprint-Planung KW {{kw}}",
+                        "tags": [
+                            "sprint"
+                        ],
+                        "markdown": "**Sprintziel**:\n\n**Zeitraum**: {{datum}} bis {{datum+13}}\n\n## Wer wie viel Zeit hat\n\n| Wer | Tage | Anmerkung |\n| --- | --- | --- |\n|  | 10 |  |\n|  | 10 |  |\n\n## Backlog\n\n| Aufgabe | Wer | Schätzung | Stand |\n| --- | --- | --- | --- |\n|  |  |  | offen |\n|  |  |  | offen |\n|  |  |  | offen |\n\n## Risiken und Abhängigkeiten\n\n- \n\n## Termine\n\n- [ ] Sprint-Review >{{iso+13}}\n- [ ] Sprint-Retro >{{iso+13}}\n\nWeiter: [[daily|Daily-Notizen]] · [[review|Review]] · [[retro|Retro]]"
+                    },
+                    {
+                        "key": "daily",
+                        "path": [],
+                        "title": "Daily-Notizen",
+                        "tags": [
+                            "sprint"
+                        ],
+                        "markdown": "Jeden Tag ein neuer Abschnitt oben – der neueste zuerst.\n\n## {{wochentag}}, {{datum}}\n\n- **Gestern**:\n- **Heute**:\n- **Hindernisse**:\n\nZurück zur [[planung|Sprint-Planung]]"
+                    },
+                    {
+                        "key": "review",
+                        "path": [],
+                        "title": "Sprint-Review",
+                        "tags": [
+                            "sprint"
+                        ],
+                        "markdown": "**Sprintziel erreicht?** ja / teilweise / nein\n\n## Fertig geworden\n\n| Was | Gezeigt von |\n| --- | --- |\n|  |  |\n\n## Nicht geschafft – zurück ins Backlog\n\n- \n\n## Rückmeldungen\n\n- \n\nGeplant war: [[planung|Sprint-Planung]]"
+                    },
+                    {
+                        "key": "retro",
+                        "path": [],
+                        "title": "Sprint-Retro",
+                        "tags": [
+                            "sprint",
+                            "retro"
+                        ],
+                        "markdown": "## Was lief gut?\n\n- \n\n## Was lief nicht gut?\n\n- \n\n## Was probieren wir im nächsten Sprint?\n\n| Maßnahme | Wer |\n| --- | --- |\n|  |  |\n\nZurück zur [[planung|Sprint-Planung]]"
+                    }
+                ]
+            }
+        },
+        {
+            "key": "karteikarten",
+            "name": "Karteikarten",
+            "description": "Frage oben, Antwort verdeckt – ein Tipp deckt sie auf. Dazu Wiederholungen im Kalender: morgen, in drei Tagen, in einer und in drei Wochen.",
+            "category": "Lernen",
+            "folder": "Lernen",
+            "title": "Karteikarten – Thema",
+            "tags": [
+                "lernen",
+                "karteikarten"
+            ],
+            "markdown": "Erst überlegen, dann mit dem Pfeil aufdecken. Beim nächsten Öffnen ist wieder alles verdeckt.\n\n> [!spoiler]- Frage oder Begriff\n> Antwort oder Erklärung\n\n> [!spoiler]- Frage oder Begriff\n> Antwort oder Erklärung\n\n> [!spoiler]- Frage oder Begriff\n> Antwort oder Erklärung\n\n> [!spoiler]- Frage oder Begriff\n> Antwort oder Erklärung\n\n> [!spoiler]- Frage oder Begriff\n> Antwort oder Erklärung\n\n> [!spoiler]- Frage oder Begriff\n> Antwort oder Erklärung\n\n> [!spoiler]- So machst du neue Karten\n> Eine Zeile mit „/“ beginnen und **Zum Aufdecken** wählen – oder eine Karte kopieren und einfügen. Oben steht die Frage, darunter die Antwort.\n>\n> Mit dem AI-Assistant oder über MCP kannst du dich abfragen lassen: „Frag mich die Karteikarten ab.“\n\n## Wiederholen\n\n- [ ] Karten wiederholen – morgen >{{iso+1}}\n- [ ] Karten wiederholen – in drei Tagen >{{iso+3}}\n- [ ] Karten wiederholen – in einer Woche >{{iso+7}}\n- [ ] Karten wiederholen – in drei Wochen >{{iso+21}}"
+        },
+        {
+            "key": "vokabeln",
+            "name": "Vokabeln",
+            "description": "Eine Lektion zum Abfragen: Wörter und Sätze mit verdeckter Übersetzung, die schwierigen gesammelt, Wiederholungen im Kalender.",
+            "category": "Lernen",
+            "folder": "Lernen",
+            "title": "Vokabeln – Lektion 1",
+            "tags": [
+                "lernen",
+                "vokabeln"
+            ],
+            "markdown": "**Sprache**:\n\n**Lektion**: 1\n\n**Aus**: \n\n## Wörter\n\n> [!spoiler]- Wort auf Deutsch\n> **Übersetzung** – ein Beispielsatz\n\n> [!spoiler]- Wort auf Deutsch\n> **Übersetzung** – ein Beispielsatz\n\n> [!spoiler]- Wort auf Deutsch\n> **Übersetzung** – ein Beispielsatz\n\n> [!spoiler]- Wort auf Deutsch\n> **Übersetzung** – ein Beispielsatz\n\n> [!spoiler]- Wort auf Deutsch\n> **Übersetzung** – ein Beispielsatz\n\n> [!spoiler]- Wort auf Deutsch\n> **Übersetzung** – ein Beispielsatz\n\n## Sätze\n\n> [!spoiler]- Ein ganzer Satz auf Deutsch\n> Der Satz in der anderen Sprache\n\n> [!spoiler]- Ein ganzer Satz auf Deutsch\n> Der Satz in der anderen Sprache\n\n## Immer wieder schwierig\n\nWas beim Abfragen danebenging, kommt hier noch einmal hin:\n\n- \n\n## Wiederholen\n\n- [ ] Vokabeln wiederholen – morgen >{{iso+1}}\n- [ ] Vokabeln wiederholen – in drei Tagen >{{iso+3}}\n- [ ] Vokabeln wiederholen – in einer Woche >{{iso+7}}\n- [ ] Vokabeln wiederholen – in drei Wochen >{{iso+21}}"
+        },
+        {
+            "key": "lernnotiz",
+            "name": "Lernnotiz",
+            "description": "Für Vorlesung, Kurs oder Buchkapitel: Notizen, daraus Fragen mit verdeckter Antwort, eine Zusammenfassung – und Wiederholen nach morgen, einer Woche, einem Monat.",
+            "category": "Lernen",
+            "folder": "Lernen",
+            "title": "Lernnotiz {{datum}}",
+            "tags": [
+                "lernen"
+            ],
+            "markdown": "**Fach**:\n\n**Thema**:\n\n**Quelle**: \n\n## Notizen\n\nBeim Zuhören oder Lesen: alles, was wichtig ist – in eigenen Worten.\n\n\n\n## Fragen zum Abfragen\n\nNach dem Lernen: Fragen zu dem, was oben steht. Die Antwort verdeckt – so prüfst du später dich selbst, statt nur nachzulesen.\n\n> [!spoiler]- Frage\n> Antwort\n\n> [!spoiler]- Frage\n> Antwort\n\n> [!spoiler]- Frage\n> Antwort\n\n## In drei Sätzen\n\n\n\n## Noch nicht verstanden\n\n- \n\n## Wiederholen\n\n- [ ] Fragen durchgehen – morgen >{{iso+1}}\n- [ ] Fragen durchgehen – in einer Woche >{{iso+7}}\n- [ ] Fragen durchgehen – in einem Monat >{{iso+30}}"
+        },
+        {
+            "key": "pruefung",
+            "name": "Prüfungsvorbereitung",
+            "description": "Ein Ordner bis zur Prüfung: Lernplan über drei Wochen mit Terminen, Karteikarten je Thema, Begriffe auf einen Blick und eine Fehlerliste.",
+            "category": "Lernen",
+            "folder": "Prüfung {{monat}}",
+            "structure": {
+                "folders": [
+                    {
+                        "path": [],
+                        "icon": "notes"
+                    }
+                ],
+                "notes": [
+                    {
+                        "key": "plan",
+                        "path": [],
+                        "title": "Lernplan",
+                        "tags": [
+                            "lernen",
+                            "prüfung"
+                        ],
+                        "markdown": "**Prüfung**: {{wochentag+21}}, {{datum+21}}\n\n**Wo**:\n\n**Erlaubte Hilfsmittel**:\n\nDie Termine unten stehen im Kalender. Liegt die Prüfung an einem anderen Tag, verschiebst du sie mit einem Klick auf den Tag – oder du legst die Vorlage im Kalender drei Wochen vorher an.\n\n## Der Stoff\n\n| Thema | Kapitel | Gelernt bis | Sitzt? |\n| --- | --- | --- | --- |\n| Thema 1 |  | {{datum-kurz+5}} | noch nicht |\n| Thema 2 |  | {{datum-kurz+10}} | noch nicht |\n| Thema 3 |  | {{datum-kurz+14}} | noch nicht |\n\n## Der Plan\n\n- [ ] Stoff sammeln und auf die Themen aufteilen >{{iso}}\n- [ ] Thema 1 lernen und Karteikarten schreiben >{{iso+3}}\n- [ ] Thema 1 wiederholen >{{iso+5}}\n- [ ] Thema 2 lernen und Karteikarten schreiben >{{iso+7}}\n- [ ] Thema 2 wiederholen >{{iso+10}}\n- [ ] Thema 3 lernen >{{iso+12}}\n- [ ] Alles einmal durchgehen >{{iso+15}}\n- [ ] Probeprüfung unter Zeitdruck >{{iso+17}}\n- [ ] Die Fehlerliste nacharbeiten >{{iso+19}}\n- [ ] Ausschlafen, Sachen packen >{{iso+20}}\n- [ ] Prüfung >{{iso+21}}\n\nDazu: [[karten1|Karteikarten Thema 1]] · [[karten2|Karteikarten Thema 2]] · [[begriffe|Begriffe und Formeln]] · [[fehler|Fehlerliste]]"
+                    },
+                    {
+                        "key": "karten1",
+                        "path": [],
+                        "title": "Karteikarten Thema 1",
+                        "tags": [
+                            "lernen",
+                            "karteikarten"
+                        ],
+                        "markdown": "> [!spoiler]- Frage oder Begriff\n> Antwort oder Erklärung\n\n> [!spoiler]- Frage oder Begriff\n> Antwort oder Erklärung\n\n> [!spoiler]- Frage oder Begriff\n> Antwort oder Erklärung\n\n> [!spoiler]- Frage oder Begriff\n> Antwort oder Erklärung\n\n> [!spoiler]- Frage oder Begriff\n> Antwort oder Erklärung\n\nZurück zum [[plan|Lernplan]]"
+                    },
+                    {
+                        "key": "karten2",
+                        "path": [],
+                        "title": "Karteikarten Thema 2",
+                        "tags": [
+                            "lernen",
+                            "karteikarten"
+                        ],
+                        "markdown": "> [!spoiler]- Frage oder Begriff\n> Antwort oder Erklärung\n\n> [!spoiler]- Frage oder Begriff\n> Antwort oder Erklärung\n\n> [!spoiler]- Frage oder Begriff\n> Antwort oder Erklärung\n\n> [!spoiler]- Frage oder Begriff\n> Antwort oder Erklärung\n\n> [!spoiler]- Frage oder Begriff\n> Antwort oder Erklärung\n\nZurück zum [[plan|Lernplan]]"
+                    },
+                    {
+                        "key": "begriffe",
+                        "path": [],
+                        "title": "Begriffe und Formeln",
+                        "tags": [
+                            "lernen"
+                        ],
+                        "markdown": "Alles, was man auswendig wissen muss, auf einen Blick.\n\n| Begriff oder Formel | Bedeutung | Beispiel |\n| --- | --- | --- |\n|  |  |  |\n|  |  |  |\n|  |  |  |\n\nZurück zum [[plan|Lernplan]]"
+                    },
+                    {
+                        "key": "fehler",
+                        "path": [],
+                        "title": "Fehlerliste",
+                        "tags": [
+                            "lernen"
+                        ],
+                        "markdown": "Was in Übungen oder der Probeprüfung danebenging – als Karte: oben die Aufgabe, verdeckt die richtige Lösung und warum.\n\n> [!spoiler]- Aufgabe, bei der ich falsch lag\n> **Richtig**: … – **Mein Fehler war**: …\n\n> [!spoiler]- Aufgabe, bei der ich falsch lag\n> **Richtig**: … – **Mein Fehler war**: …\n\nZurück zum [[plan|Lernplan]]"
+                    }
+                ]
+            }
+        },
+        {
+            "key": "buch",
+            "name": "Buchnotiz",
+            "description": "Was in einem Buch steckt: die Gedanken, die Zitate, was du mitnimmst – und Fragen, um es später noch zu wissen.",
+            "category": "Lernen",
+            "folder": "Bücher",
+            "title": "Titel des Buchs",
+            "tags": [
+                "buch"
+            ],
+            "markdown": "**Von**:\n\n**Gelesen**: {{monat}} {{jahr}}\n\n**Wie gut**: /5\n\n## Worum es geht – in drei Sätzen\n\n\n\n## Die wichtigsten Gedanken\n\n1. \n2. \n3. \n\n## Zitate\n\n>\n\n## Was ich mitnehme\n\n- [ ] Eine Sache ausprobieren:\n\n## Fragen, um es zu behalten\n\n> [!spoiler]- Was ist die Kernaussage des Buchs?\n>\n\n> [!spoiler]- Welches Beispiel ist mir geblieben?\n>\n\n## Weiterlesen\n\n- "
+        },
+        {
+            "key": "rezept",
+            "name": "Rezept",
+            "description": "Zutaten zum Abhaken beim Einkaufen und Kochen, die Schritte, Tipps – und was du beim nächsten Mal anders machst.",
+            "category": "Persönlich",
+            "folder": "Rezepte",
+            "title": "Name des Gerichts",
+            "tags": [
+                "rezept"
+            ],
+            "markdown": "**Für**: 4 Portionen · **Zeit**: 30 Minuten · **Schwierigkeit**: leicht\n\n## Zutaten\n\n- [ ] \n- [ ] \n- [ ] \n- [ ] \n\n## So geht es\n\n1. \n2. \n3. \n\n## Tipps\n\n- \n\n## Beim nächsten Mal\n\n- \n\n**Quelle**: "
+        },
+        {
+            "key": "reise",
+            "name": "Reiseplanung",
+            "description": "Ein Ordner pro Reise: Überblick mit Unterkunft und Budget, eine Packliste zum Abhaken und ein Plan für jeden Tag.",
+            "category": "Persönlich",
+            "folder": "Reise {{monat}} {{jahr}}",
+            "structure": {
+                "folders": [
+                    {
+                        "path": [],
+                        "icon": "sparkles"
+                    }
+                ],
+                "notes": [
+                    {
+                        "key": "ueberblick",
+                        "path": [],
+                        "title": "Überblick",
+                        "tags": [
+                            "reise"
+                        ],
+                        "markdown": "**Wohin**:\n\n**Wann**: {{datum}} bis {{datum+7}}\n\n**Wer**:\n\n## Unterkunft\n\n| Wo | Von | Bis | Bestätigung |\n| --- | --- | --- | --- |\n|  | {{datum-kurz}} | {{datum-kurz+7}} |  |\n\n## Hin und zurück\n\n| Was | Wann | Nummer |\n| --- | --- | --- |\n| Hinfahrt |  |  |\n| Rückfahrt |  |  |\n\n## Budget\n\n| Posten | Geplant | Ausgegeben |\n| --- | --- | --- |\n| Anreise |  |  |\n| Unterkunft |  |  |\n| Essen |  |  |\n| Ausflüge |  |  |\n| **Summe** |  |  |\n\n## Vorher erledigen\n\n- [ ] Ausweis oder Reisepass – noch gültig? >{{iso}}\n- [ ] Unterkunft buchen >{{iso+1}}\n- [ ] Reiseversicherung prüfen >{{iso+3}}\n\n## Wichtige Nummern\n\n- \n\nDazu: [[packliste|Packliste]] · [[tage|Tag für Tag]]"
+                    },
+                    {
+                        "key": "packliste",
+                        "path": [],
+                        "title": "Packliste",
+                        "tags": [
+                            "reise"
+                        ],
+                        "markdown": "## Papiere\n\n- [ ] Ausweis oder Reisepass\n- [ ] Tickets und Buchungen\n- [ ] Bankkarte und etwas Bargeld\n- [ ] Krankenversicherungskarte\n\n## Kleidung\n\n- [ ] \n- [ ] Bequeme Schuhe\n- [ ] Regenjacke\n\n## Technik\n\n- [ ] Handy und Ladegerät\n- [ ] Reiseadapter\n- [ ] Kopfhörer\n\n## Bad\n\n- [ ] Zahnbürste und Zahnpasta\n- [ ] Sonnencreme\n- [ ] Medikamente\n\n## Sonstiges\n\n- [ ] \n\nZurück zum [[ueberblick|Überblick]]"
+                    },
+                    {
+                        "key": "tage",
+                        "path": [],
+                        "title": "Tag für Tag",
+                        "tags": [
+                            "reise"
+                        ],
+                        "markdown": "| Tag | Plan | Essen | Notiz |\n| --- | --- | --- | --- |\n| {{wochentag}}, {{datum-kurz}} | Ankommen |  |  |\n| {{wochentag+1}}, {{datum-kurz+1}} |  |  |  |\n| {{wochentag+2}}, {{datum-kurz+2}} |  |  |  |\n| {{wochentag+3}}, {{datum-kurz+3}} |  |  |  |\n| {{wochentag+4}}, {{datum-kurz+4}} |  |  |  |\n| {{wochentag+5}}, {{datum-kurz+5}} |  |  |  |\n| {{wochentag+6}}, {{datum-kurz+6}} |  |  |  |\n| {{wochentag+7}}, {{datum-kurz+7}} | Heimfahrt |  |  |\n\n## Ideen, wenn Zeit bleibt\n\n- \n\n## Schön war\n\n- \n\nZurück zum [[ueberblick|Überblick]]"
+                    }
+                ]
+            }
+        },
+        {
+            "key": "einkauf",
+            "name": "Einkaufsliste",
+            "description": "Nach Abteilungen sortiert, wie man durch den Laden geht – abhaken, fertig.",
+            "category": "Persönlich",
+            "title": "Einkauf {{datum-kurz}}",
+            "tags": [
+                "einkauf"
+            ],
+            "markdown": "## Obst und Gemüse\n\n- [ ] \n\n## Brot und Backwaren\n\n- [ ] \n\n## Kühlregal\n\n- [ ] \n\n## Vorrat\n\n- [ ] \n\n## Getränke\n\n- [ ] \n\n## Drogerie und Haushalt\n\n- [ ] "
+        },
+        {
+            "key": "umzug",
+            "name": "Umzug",
+            "description": "Im Kalender am Umzugstag anlegen: Die Aufgaben verteilen sich von selbst auf die acht Wochen davor und die Zeit danach.",
+            "category": "Persönlich",
+            "title": "Umzug am {{datum}}",
+            "tags": [
+                "umzug"
+            ],
+            "markdown": "**Neue Adresse**:\n\n**Umzugstag**: {{wochentag}}, {{datum}}\n\n## Acht Wochen vorher\n\n- [ ] Alte Wohnung kündigen – Kündigungsfrist prüfen >{{iso-56}}\n- [ ] Umzugsfirma oder Helfer und Transporter anfragen >{{iso-56}}\n- [ ] Ausmisten: verkaufen, verschenken, wegwerfen >{{iso-49}}\n\n## Vier Wochen vorher\n\n- [ ] Urlaub für den Umzugstag nehmen >{{iso-28}}\n- [ ] Halteverbot vor beiden Häusern beantragen >{{iso-28}}\n- [ ] Kartons, Klebeband und Polster besorgen >{{iso-28}}\n- [ ] Nachsendeauftrag stellen >{{iso-21}}\n- [ ] Strom, Internet und Versicherungen ummelden >{{iso-21}}\n\n## In der letzten Woche\n\n- [ ] Alles bis auf das Nötigste packen >{{iso-7}}\n- [ ] Kühlschrank abtauen >{{iso-2}}\n- [ ] Werkzeug, Snacks und Getränke für die Helfer >{{iso-1}}\n\n## Am Umzugstag\n\n- [ ] Zählerstände in beiden Wohnungen notieren >{{iso}}\n- [ ] Übergabe der alten Wohnung mit Protokoll >{{iso}}\n\n## Danach\n\n- [ ] Wohnsitz ummelden >{{iso+7}}\n- [ ] Neue Adresse bei Bank, Arbeit und Krankenkasse >{{iso+7}}\n- [ ] Kaution der alten Wohnung zurückfordern >{{iso+30}}\n\n## Zählerstände\n\n| Zähler | Alte Wohnung | Neue Wohnung |\n| --- | --- | --- |\n| Strom |  |  |\n| Gas oder Wärme |  |  |\n| Wasser |  |  |\n\n## Kontakte\n\n| Wer | Telefon |\n| --- | --- |\n| Vermieter alt |  |\n| Vermieter neu |  |\n| Umzugsfirma |  |"
+        },
+        {
+            "key": "geschenke",
+            "name": "Geschenkideen",
+            "description": "Ideen sammeln, wenn sie kommen – für Geburtstage und Feste, mit Budget, und was schon verschenkt ist.",
+            "category": "Persönlich",
+            "title": "Geschenkideen",
+            "tags": [
+                "geschenke"
+            ],
+            "markdown": "Fällt dir unterm Jahr etwas ein, kommt es gleich hierher.\n\n## Anlässe\n\n| Für wen | Anlass | Wann | Idee | Budget | Besorgt |\n| --- | --- | --- | --- | --- | --- |\n|  | Geburtstag |  |  |  | nein |\n|  |  |  |  |  | nein |\n\n## Ideen, die mir begegnet sind\n\n- \n\n## Rechtzeitig besorgen\n\n- [ ] Geschenk für … besorgen >{{iso+14}}\n\n## Schon verschenkt\n\n| Für wen | Was | Wann |\n| --- | --- | --- |\n|  |  |  |"
+        },
+        {
+            "key": "haushalt",
+            "name": "Haushaltsbuch",
+            "description": "Ein Monat in Zahlen: Einnahmen, feste und veränderliche Ausgaben, die Bilanz – und ein Termin, um Abos zu prüfen.",
+            "category": "Persönlich",
+            "folder": "Finanzen/{{jahr}}",
+            "title": "Haushalt {{monat}} {{jahr}}",
+            "tags": [
+                "finanzen"
+            ],
+            "markdown": "## Einnahmen\n\n| Was | Betrag |\n| --- | --- |\n| Gehalt |  |\n| Sonstiges |  |\n| **Summe** |  |\n\n## Feste Ausgaben\n\n| Was | Betrag | Fällig am |\n| --- | --- | --- |\n| Miete |  |  |\n| Strom und Heizung |  |  |\n| Versicherungen |  |  |\n| Handy und Internet |  |  |\n| Abos |  |  |\n| **Summe** |  |  |\n\n## Was sonst anfiel\n\n| Tag | Was | Wofür | Betrag |\n| --- | --- | --- | --- |\n| {{datum-kurz}} |  | Lebensmittel |  |\n|  |  |  |  |\n\n## Bilanz\n\n**Einnahmen minus Ausgaben**:\n\n**Davon gespart**:\n\n- [ ] Abos durchsehen – brauche ich alle noch? >{{iso+30}}"
+        }
+    ]
+}

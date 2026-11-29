@@ -1,0 +1,32 @@
+/*
+ * Typefaces to choose from under Settings → Darstellung, served by this app
+ * itself (no font service). Only @font-face rules: a browser downloads a
+ * font when a page actually uses it. Latin and Latin Extended, regular, bold
+ * and – where the family has it – italic. All under the SIL Open Font License.
+ */
+@import '@fontsource/atkinson-hyperlegible/latin-400.css';
+@import '@fontsource/atkinson-hyperlegible/latin-ext-400.css';
+@import '@fontsource/atkinson-hyperlegible/latin-700.css';
+@import '@fontsource/atkinson-hyperlegible/latin-ext-700.css';
+@import '@fontsource/atkinson-hyperlegible/latin-400-italic.css';
+@import '@fontsource/atkinson-hyperlegible/latin-ext-400-italic.css';
+
+@import '@fontsource/lexend/latin-400.css';
+@import '@fontsource/lexend/latin-ext-400.css';
+@import '@fontsource/lexend/latin-600.css';
+@import '@fontsource/lexend/latin-ext-600.css';
+@import '@fontsource/lexend/latin-700.css';
+@import '@fontsource/lexend/latin-ext-700.css';
+
+@import '@fontsource/opendyslexic/latin-400.css';
+@import '@fontsource/opendyslexic/latin-700.css';
+@import '@fontsource/opendyslexic/latin-400-italic.css';
+
+@import '@fontsource/literata/latin-400.css';
+@import '@fontsource/literata/latin-ext-400.css';
+@import '@fontsource/literata/latin-600.css';
+@import '@fontsource/literata/latin-ext-600.css';
+@import '@fontsource/literata/latin-700.css';
+@import '@fontsource/literata/latin-ext-700.css';
+@import '@fontsource/literata/latin-400-italic.css';
+@import '@fontsource/literata/latin-ext-400-italic.css';

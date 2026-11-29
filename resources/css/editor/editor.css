@@ -1,0 +1,743 @@
+/* Column 3 – the editor around the text: header, tools, find bar, backlinks, versions, templates. */
+
+/* Column 3 – editor */
+.editor {
+  background: var(--bg-editor);
+  padding-top: var(--safe-top);
+}
+
+.editor__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  padding: 7px 12px;
+  border-bottom: 0.5px solid var(--separator);
+  overflow-x: auto;
+  scrollbar-width: none;
+  container: toolbar / inline-size;
+}
+
+/*
+ * Search within the text. It sits in the row of the toolbar, not above it:
+ * a floating field would cover the very line you are looking for on a phone.
+ */
+.findbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  padding: 7px 12px;
+  border-bottom: 0.5px solid var(--separator);
+  background: var(--bg-editor);
+}
+
+.findbar__field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  padding: 6px 9px;
+  border-radius: var(--radius-md);
+  background: var(--fill-control);
+  color: var(--text-secondary);
+}
+
+.findbar__field:focus-within {
+  box-shadow: 0 0 0 3px var(--accent-quiet);
+}
+
+.findbar__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.findbar__input:focus {
+  outline: none;
+}
+
+.findbar__count {
+  flex: none;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary);
+}
+
+.editor__toolbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  color: var(--text-secondary);
+  transition:
+    background 0.12s var(--ease-ios),
+    color 0.12s var(--ease-ios);
+}
+
+.tool:hover {
+  background: var(--fill-hover);
+  color: var(--text-primary);
+}
+
+.tool--on {
+  background: var(--fill-active);
+  color: var(--accent);
+}
+
+.tool:disabled {
+  color: var(--text-tertiary);
+  cursor: default;
+  background: none;
+}
+
+.tool__divider {
+  width: 0.5px;
+  height: 18px;
+  margin: 0 7px;
+  background: var(--separator-strong);
+  flex: none;
+}
+
+/* Undo and redo stand apart from what changes the text's look. */
+.tool__spacer {
+  flex: 1 0 8px;
+}
+
+.tool--menu {
+  flex: none;
+  gap: 6px;
+  padding: 0 7px;
+}
+
+/* Wide enough for the longest block type, so the row does not jump as the caret moves. */
+.tool--wide {
+  min-width: 164px;
+  justify-content: flex-start;
+}
+
+.tool__icon {
+  display: inline-flex;
+}
+
+.tool__text {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.tool__chevron {
+  margin-left: auto;
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+/*
+ * By the width of the bar, not the window: three columns on a laptop leave it
+ * as little room as a tablet. Its scrollbar is hidden, so what does not fit
+ * would simply be gone. The icons say the same as the words.
+ */
+@container toolbar (max-width: 740px) {
+  .tool__text {
+    display: none;
+  }
+
+  .tool--wide {
+    min-width: 0;
+  }
+}
+
+/* Too narrow even so: the row scrolls, and what is hardest to reach otherwise comes first. */
+@container toolbar (max-width: 590px) {
+  .tool--menu:not(.tool--wide) {
+    order: -1;
+  }
+}
+
+.editor__scroll {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 26px max(28px, 4vw) 30vh;
+}
+
+/* Leave room on the left so the block handle fits next to the text */
+@media (min-width: 861px) {
+  .editor__scroll {
+    padding-left: max(64px, 4vw);
+  }
+}
+
+.editor__inner {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+}
+
+.editor__title {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: none;
+  font-size: calc(var(--reading-title-base) * var(--reading-title-scale));
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.editor__title::placeholder {
+  color: var(--text-secondary);
+}
+
+.editor__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding-bottom: 10px;
+  border-bottom: 0.5px solid var(--separator);
+}
+
+.editor__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* The day of the note – the native date picker lies invisibly on top (note-editor/date.blade.php). */
+.date-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-quiet);
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+.date-chip--empty {
+  background: var(--fill-control);
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.date-chip:has(.date-chip__input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.date-chip__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* `>2026-11-12` in a task: the day it shows in the calendar. */
+.date-token {
+  padding: 0 4px;
+  border-radius: 5px;
+  background: var(--accent-quiet);
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Where the text can be changed, a click on the day opens the picker (editor/content-click.ts). */
+.ProseMirror[contenteditable='true'] .date-token {
+  cursor: pointer;
+}
+
+.ProseMirror[contenteditable='true'] .date-token:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* The day picker of a task (editor/dialogs/day-dialog.ts): the usual days as buttons, any other in the field. */
+.day-dialog__quick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.day-dialog__choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--fill-control);
+  text-align: left;
+  transition: background 0.12s var(--ease-ios);
+}
+
+.day-dialog__choice:hover {
+  background: var(--fill-hover);
+}
+
+.day-dialog__choice--on,
+.day-dialog__choice--on:hover {
+  background: var(--accent-quiet);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.day-dialog__choice-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.day-dialog__choice-day {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.editor__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 0 4px;
+}
+
+.editor__banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--fill-control);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.editor__banner-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+
+/* Header of a PDF document: title and labels above the viewer. */
+.editor__header {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px max(16px, 3vw) 8px;
+  border-bottom: 0.5px solid var(--separator);
+}
+
+.editor__title--small {
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+
+/* Second toolbar row, only inside a table. */
+.editor__toolbar--table {
+  gap: 2px;
+  background: var(--bg-elevated);
+}
+
+.tool__label {
+  flex: none;
+  padding: 0 6px 0 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Block tools in the editor */
+
+/* Handle left of the block under the pointer – shown and hidden by the extension */
+.block-handle {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding-right: 6px;
+}
+
+.block-handle__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  font-size: 15px;
+  color: var(--text-tertiary);
+  transition:
+    background 0.12s var(--ease-ios),
+    color 0.12s var(--ease-ios);
+}
+
+.block-handle__button:hover {
+  background: var(--fill-hover);
+  color: var(--text-secondary);
+}
+
+.block-handle__button--grip {
+  cursor: grab;
+}
+
+.block-handle__button--grip:active {
+  cursor: grabbing;
+}
+
+/* Toolbar above selected text */
+.bubble-menu {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: var(--shadow-popover);
+}
+
+.bubble-menu .tool__divider {
+  margin: 0 3px;
+}
+
+/* Suggestion list for a typed "/" */
+.slash-menu {
+  min-width: 244px;
+  max-height: min(340px, 60vh);
+  overflow-y: auto;
+}
+
+.slash-menu__item {
+  gap: 9px;
+  padding: 6px 9px;
+}
+
+.slash-menu__item--on {
+  background: var(--fill-active);
+}
+
+.slash-menu__item:hover {
+  background: var(--accent-selection);
+}
+
+.slash-menu__item:hover .slash-menu__hint,
+.slash-menu__item:hover .slash-menu__icon {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.slash-menu__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 6px;
+  background: var(--fill-control);
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.slash-menu__item .menu__label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.slash-menu__label {
+  font-size: 13px;
+}
+
+.slash-menu__hint {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.slash-menu__empty {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Heading above the people picker – says what tapping does. */
+.slash-menu__title {
+  padding: 7px 12px 3px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+}
+
+/* Backlinks to this note */
+.backlinks {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 0.5px solid var(--separator);
+}
+
+.backlinks__title {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.backlinks__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.backlinks__item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 5px 8px;
+  margin-left: -8px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  text-align: left;
+  color: var(--text-primary);
+  transition: background 0.12s var(--ease-ios);
+}
+
+.backlinks__item:hover {
+  background: var(--fill-hover);
+}
+
+.backlinks__item .icon {
+  flex: none;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.tool--ai {
+  color: var(--accent);
+}
+
+/* Result list in the link dialog */
+.link-results {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 4px;
+  max-height: 300px;
+  overflow-y: auto;
+  border-radius: var(--radius-md);
+  background: var(--fill-control);
+}
+
+.link-results__item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.link-results__item .icon {
+  flex: none;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.link-results__item--on {
+  background: var(--accent-selection);
+  color: var(--text-on-accent);
+}
+
+.link-results__item--on .icon,
+.link-results__item--on .link-results__hint {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.link-results__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.link-results__title {
+  font-size: 13px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link-results__hint {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Template list */
+.templates {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 4px;
+  max-height: 240px;
+  overflow-y: auto;
+  border-radius: var(--radius-md);
+  background: var(--fill-control);
+}
+
+.templates__item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 7px;
+  border-radius: var(--radius-sm);
+}
+
+.templates__item > .icon {
+  flex: none;
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.templates__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.templates__name {
+  font-size: 13px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.templates__hint {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.templates__item .icon-button {
+  width: 26px;
+  height: 26px;
+  font-size: 14px;
+}
+
+/* Version list */
+.versions {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  max-height: 280px;
+  overflow-y: auto;
+  border-radius: var(--radius-md);
+  background: var(--fill-control);
+}
+
+.versions__item + .versions__item {
+  border-top: 0.5px solid var(--separator);
+}
+
+.versions__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 11px;
+  font-size: 13px;
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.versions__head .icon {
+  flex: none;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.versions__when {
+  flex: 1;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.versions__arrow {
+  transition: transform 0.2s var(--ease-ios);
+}
+
+.versions__arrow--open {
+  transform: rotate(90deg);
+}
+
+.versions__preview {
+  margin: 0;
+  padding: 0 11px 8px 33px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.versions__actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 11px 10px;
+}
+
+/* Server-first: wrappers that Livewire and Alpine need without disturbing the layout */
+.editor__body,
+.editor__bars-host,
+.editor__bars {
+  display: contents;
+}
+
+/* Account management in the settings – the list grows instead of scrolling. */
+.versions.accounts {
+  max-height: none;
+  overflow: visible;
+}
+
+.icon.editor__path-icon {
+  font-size: 12px;
+  color: var(--folder-color, var(--text-tertiary));
+}
+
+.backlinks__title.backlinks__title--flush {
+  margin: 0;
+}
+
+.icon.tag-field__icon {
+  color: var(--text-tertiary);
+  font-size: 14px;
+}

@@ -1,0 +1,425 @@
+/* Column 1 – folders, labels, smart rows and the footer. */
+
+/* Column 1 – notebooks */
+.sidebar {
+  padding-top: var(--safe-top);
+}
+
+.sidebar__scroll {
+  padding: 2px 12px 16px;
+}
+
+/* App icon and name at the top – both chosen per device. */
+.brand {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 18px 16px;
+}
+
+.brand__icon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 10px;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand__name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brand__tagline {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+/* "Neu": everything that can be created, in one menu. */
+.create-button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 16px 14px;
+  min-height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: var(--text-on-accent);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition:
+    filter 0.14s var(--ease-ios),
+    transform 0.12s var(--ease-ios);
+}
+
+.create-button .icon {
+  font-size: 17px;
+  stroke-width: 2;
+}
+
+.create-button__chevron.icon {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.create-button:hover {
+  filter: brightness(1.08);
+}
+
+.create-button:active {
+  transform: scale(0.98);
+}
+
+.create-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-quiet);
+}
+
+.sidebar__section-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  padding: 20px 12px 6px;
+  margin: 0;
+}
+
+/* Rows the account switched off (Einstellungen → Notizen und Start → Seitenleiste; stores/prefs.ts). */
+:root[data-hide~='inbox'] .row[data-row='inbox'],
+:root[data-hide~='pinned'] .row[data-row='pinned'],
+:root[data-hide~='calendar'] .row[data-row='calendar'],
+:root[data-hide~='templates'] .row[data-row='templates'],
+:root[data-hide~='media'] .row[data-row='media'],
+:root[data-hide~='offline'] .row[data-row='offline'] {
+  display: none;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  text-align: left;
+  color: var(--text-primary);
+  transition: background 0.12s var(--ease-ios);
+}
+
+.row:hover {
+  background: var(--fill-hover);
+}
+
+/* The selected row is tinted, not filled – the list beside it stays the focus. */
+.row--active,
+.row--active:hover {
+  background: var(--accent-quiet);
+  color: var(--accent-text);
+}
+
+.row--active .row__count,
+.row--active .row__icon:not(.row__icon--folder) {
+  color: var(--accent-text);
+}
+
+.row__icon {
+  flex: none;
+  font-size: 19px;
+  color: var(--text-secondary);
+  display: inline-flex;
+}
+
+.row__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Folders: the disclosure arrow follows the name, the count stays on the right. */
+.row--folder .row__label {
+  flex: 0 1 auto;
+}
+
+.row__fill {
+  flex: 1;
+}
+
+.row__count {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+/* What is new to the person (the inbox): a red dot that catches the eye – also on the active row. */
+.row__count.row__count--badge,
+.row--active .row__count.row__count--badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--danger-fill);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+.row__more {
+  display: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: inherit;
+  opacity: 0.55;
+}
+
+.row:hover .row__more,
+.row--menu-open .row__more {
+  display: inline-flex;
+}
+
+.row__more:hover {
+  opacity: 1;
+  background: var(--fill-active);
+}
+
+.row--active .disclosure {
+  color: var(--accent-text);
+}
+
+.sidebar__footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px calc(6px + var(--safe-bottom));
+  border-top: 0.5px solid var(--separator);
+}
+
+/* Row currently being dragged */
+.row--dragging,
+.note-card--dragging {
+  opacity: 0.4;
+}
+
+/* Drop *into* this target */
+.row--drop-into {
+  background: var(--accent-quiet);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+.row--drop-into.row--active {
+  box-shadow: inset 0 0 0 1.5px var(--text-on-accent);
+}
+
+.sidebar__section-title--drop {
+  color: var(--accent);
+}
+
+.sidebar__drop-hint {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent-quiet);
+  color: var(--accent-text);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 10px;
+}
+
+.sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  margin-right: auto;
+  border-radius: 999px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  background: var(--fill-control);
+}
+
+.sync-badge__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+}
+
+.sync-badge--loading .sync-badge__dot,
+.sync-badge--syncing .sync-badge__dot {
+  background: var(--accent);
+  animation: voice-pulse 1.2s ease-in-out infinite;
+}
+
+.sync-badge--offline .sync-badge__dot {
+  background: #ff9500;
+}
+
+.sync-badge--error .sync-badge__dot {
+  background: var(--danger-fill);
+}
+
+/* A newer version is out – on the settings link, for admins (app/Services/Update/UpdateCheck.php). */
+.update-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/*
+ * The selected item switches without a transition: its text color jumps at
+ * once, and a background still fading in would look like a flicker.
+ */
+.row--active,
+.note-card--active,
+.settings__link--on {
+  transition: none;
+}
+
+/* The small "available offline" badge on folders and notes */
+.row__offline,
+.note-card__offline {
+  flex: none;
+  color: var(--accent-text);
+  opacity: 0.8;
+}
+
+.row__offline {
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.row.row--folder {
+  padding-left: calc(12px + var(--depth, 0) * 18px);
+}
+
+.row__icon.row__icon--folder {
+  color: var(--folder-color);
+}
+
+.row__icon.row__icon--nested {
+  opacity: 0.8;
+}
+
+.row.row--muted {
+  color: var(--text-tertiary);
+}
+
+/* Who sees a top-level folder (App\Services\Access) – a small sign after its name. */
+.row__sharing {
+  display: inline-flex;
+  flex: none;
+  margin-left: 6px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+/* "Freigabe …" – who sees a top-level folder (resources/views/livewire/folder-sharing-dialog.blade.php). */
+.dialog.sharing {
+  max-width: 460px;
+}
+
+.sharing__modes {
+  display: grid;
+  gap: 8px;
+  margin: 6px 0 14px;
+}
+
+.sharing__mode {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.sharing__mode--on {
+  border-color: var(--accent);
+  background: var(--accent-quiet);
+}
+
+.sharing__mode:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.icon.sharing__mode-icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent-text);
+}
+
+.sharing__mode-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sharing__mode-label {
+  font-weight: 600;
+}
+
+.sharing__mode-hint {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.sharing__people {
+  display: grid;
+  gap: 8px;
+  max-height: 260px;
+  margin: 0 0 12px;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.sharing__person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sharing__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.field__input.sharing__level {
+  width: auto;
+}
+
+.field__hint.sharing__note {
+  margin-bottom: 4px;
+}

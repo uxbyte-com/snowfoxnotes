@@ -1,0 +1,19 @@
+/* Sizes and variants of shared parts (.icon--xs, .button--fixed …) – last, so they win wherever they are used. */
+
+.button.button--fixed {
+  flex: none;
+}
+
+.icon.icon--xs {
+  font-size: 11px;
+}
+
+.icon.icon--sm {
+  font-size: 12px;
+}
+
+.icon-button.icon-button--tiny {
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+}

@@ -1,0 +1,1105 @@
+/* Settings: the page, sections and rows, and what single panels need. */
+
+/* Touch test area in the settings. */
+.probe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  border: 1px dashed var(--separator);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  text-align: center;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.probe__text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 0 12px;
+}
+
+.probe__stand {
+  text-align: left !important;
+  margin: 8px 0 0 !important;
+}
+
+.probe__liste {
+  margin-top: 6px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+.probe__zeile {
+  padding: 4px 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--text-secondary);
+  border-bottom: 0.5px solid var(--separator);
+}
+
+.probe__zeile:last-child {
+  border-bottom: none;
+}
+
+/* Two sheets for comparison: one locked, one not. */
+.probe__paar {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.probe__paar > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.probe__blatt {
+  display: block;
+  width: 100%;
+  height: 90px;
+  border: 0.5px solid var(--separator);
+  border-radius: 6px;
+  background: #fff;
+  /* Deliberately open: whatever the device does on its own should happen here. */
+  -webkit-touch-callout: default;
+  -webkit-user-select: auto;
+  user-select: text;
+}
+
+.probe__blatt--gesperrt,
+.probe__blatt.probe__blatt--gesperrt {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.probe__marke {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.probe__hinweis {
+  text-align: left !important;
+  margin: 8px 0 0 !important;
+  font-size: 12px;
+}
+
+/* Logging along when a bug only shows up on someone else's device. */
+.probe__spur {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--separator);
+}
+
+/* Keyboard shortcut overview. */
+.shortcuts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 4px 0 8px;
+  max-height: 52vh;
+  overflow-y: auto;
+}
+
+.shortcuts__group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shortcuts__title {
+  margin: 0 0 2px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.shortcuts__row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.shortcuts__key {
+  flex: none;
+  min-width: 108px;
+  padding: 2px 7px;
+  border: 0.5px solid var(--separator-strong);
+  border-radius: var(--radius-sm);
+  background: var(--fill-control);
+  color: var(--text-secondary);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  text-align: center;
+}
+
+/* Accent color picker */
+.accent-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 2px 0;
+}
+
+.accent-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  transition: transform 0.14s var(--ease-ios);
+}
+
+.accent-swatch:hover {
+  transform: scale(1.12);
+}
+
+.accent-swatch--on {
+  box-shadow:
+    0 0 0 2px var(--bg-elevated),
+    0 0 0 4px var(--text-secondary);
+}
+
+.accent-swatch:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--bg-elevated),
+    0 0 0 4px var(--accent-text);
+}
+
+/*
+ * Settings → Darstellung: the preview of a note. It uses the editor's own
+ * classes, so whatever is chosen shows exactly as in a note. It runs as wide
+ * as the panel – otherwise the line width could not show – and stays in view
+ * while the choices below are scrolled.
+ */
+.reading-preview {
+  margin: 0 0 16px;
+  padding: 12px max(16px, 3%) 18px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-editor);
+}
+
+.reading-preview__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+
+.reading-preview__head .field__label {
+  margin: 0;
+}
+
+.reading-preview__measure {
+  font-size: 11.5px;
+  color: var(--text-tertiary);
+}
+
+/* The dashed edges mark the text column – that is what the line width sets */
+.reading-preview__column {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+  padding: 4px 14px 0;
+  border-inline: 1px dashed var(--separator-strong);
+  transition: max-width 0.2s var(--ease-ios);
+}
+
+.reading-preview__title {
+  margin: 0;
+}
+
+.reading-preview__text {
+  padding-top: 8px;
+}
+
+@media (min-width: 861px) and (min-height: 760px) {
+  .reading-preview {
+    position: sticky;
+    top: -28px;
+    z-index: 2;
+    box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* The typefaces, each shown in itself */
+.typeface-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.typeface-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  text-align: left;
+  color: var(--text-primary);
+  transition:
+    border-color 0.14s var(--ease-ios),
+    background 0.14s var(--ease-ios);
+}
+
+.typeface-option:hover {
+  background: var(--fill-hover);
+}
+
+.typeface-option--on {
+  border-color: var(--accent);
+  background: var(--accent-quiet);
+}
+
+.typeface-option:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.typeface-option__sample {
+  flex: none;
+  width: 34px;
+  font-size: 22px;
+  line-height: 1;
+  text-align: center;
+}
+
+.typeface-option__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.typeface-option__label {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.typeface-option__hint {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+
+[data-typeface-sample='system'] {
+  font-family: var(--font-system);
+}
+
+[data-typeface-sample='atkinson'] {
+  font-family: 'Atkinson Hyperlegible', var(--font-system);
+}
+
+[data-typeface-sample='lexend'] {
+  font-family: 'Lexend', var(--font-system);
+}
+
+[data-typeface-sample='opendyslexic'] {
+  font-family: 'OpenDyslexic', var(--font-system);
+}
+
+[data-typeface-sample='literata'] {
+  font-family: 'Literata', Georgia, serif;
+}
+
+/* Settings as a page of their own */
+.settings__title {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.settings__scroll {
+  padding: 28px max(24px, 4vw) 20vh;
+}
+
+.settings__inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* One sentence under the title: what the open section is about */
+.settings__intro {
+  max-width: 680px;
+  margin: 0 auto 28px;
+  padding: 0 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/*
+ * A group of settings (components/settings/section): heading above, the rows
+ * in one card, a note below. Generous space between groups keeps the page calm.
+ */
+.settings-section {
+  margin: 0 0 36px;
+}
+
+.settings-section__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 4px 10px;
+}
+
+.settings-section__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.settings-section__description {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.settings-section__actions {
+  flex: none;
+}
+
+.settings-section__card {
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+}
+
+/* Rows are separated by hairlines; a padded card holds free content instead */
+.settings-section__card:not(.settings-section__card--padded) > * + * {
+  border-top: 1px solid var(--separator);
+}
+
+.settings-section__card--padded {
+  padding: 12px;
+}
+
+.settings-section__footer {
+  margin: 10px 4px 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+/* One setting (components/settings/row): name and explanation left, the control right */
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 12px 28px;
+  min-height: 64px;
+  padding: 14px 18px;
+}
+
+label.settings-row {
+  cursor: pointer;
+}
+
+.settings-row__text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.settings-row__label {
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--text-primary);
+}
+
+.settings-row__hint {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.settings-row__hint--ok {
+  color: var(--accent-text);
+}
+
+.settings-row__hint--danger {
+  color: var(--danger);
+}
+
+/* Keeps its natural width – the text beside it wraps instead */
+.settings-row__control {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  max-width: 62%;
+}
+
+.settings-row--stacked {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.settings-row--stacked .settings-row__text {
+  flex-basis: auto;
+}
+
+.settings-row--stacked .settings-row__control {
+  max-width: none;
+  justify-content: flex-start;
+}
+
+.settings-row__control .button {
+  flex: none;
+}
+
+.settings-row__control .segmented {
+  min-width: 240px;
+}
+
+.settings-row__control .segmented__option {
+  white-space: nowrap;
+}
+
+.settings-row__control .typeface-picker {
+  flex: 1;
+}
+
+.settings-row__control .invite-code {
+  min-width: 150px;
+}
+
+.field__input.settings-row__input {
+  width: 240px;
+}
+
+/* A value that is only shown, not chosen */
+.settings-row__value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.settings-row__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* An address or a command to copy (System → Zeitsteuerung) – it may break anywhere, never runs out of the row. */
+.settings-row__code {
+  display: block;
+  margin: 6px 0 2px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-code);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+/* Several inputs in one row – the password, an API key with its buttons */
+.settings-row__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.settings-row__fields .button {
+  align-self: flex-start;
+}
+
+.settings-row__fields--inline {
+  flex-direction: row;
+  max-width: none;
+}
+
+.settings-row__fields--inline .field__input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* On phones every row stacks – except a plain switch, which stays to the right */
+@media (max-width: 600px) {
+  .settings-row:not(:has(> .settings-row__control > .switch:only-child)) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .settings-row__text {
+    flex-basis: auto;
+  }
+
+  .settings-row__control {
+    max-width: none;
+    justify-content: flex-start;
+  }
+
+  .settings-row__control .segmented,
+  .field__input.settings-row__input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .settings-row__fields--inline {
+    flex-wrap: wrap;
+  }
+}
+
+/* A note under the last section that belongs to the whole page */
+.settings-section__footer.settings-section__footer--standalone {
+  margin-top: -24px;
+}
+
+/* The key just issued: framed in the accent, so it is not overlooked */
+.settings-section--highlight .settings-section__card {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-quiet);
+}
+
+.secret-code {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  background: var(--fill-control);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.invite-code.invite-code--small {
+  font-size: 13px;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Settings → Verbindungen: how to enter the key, per app */
+.connect-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.connect-guide__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.code-snippet {
+  align-self: stretch;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-code);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Settings → Daten: the stock as tiles */
+.settings-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.settings-stats__item {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--fill-control);
+}
+
+.settings-stats__item dt {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.settings-stats__item dd {
+  margin: 2px 0 0;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.settings-stats__item small {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-secondary);
+}
+
+.invite-code {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--fill-control);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .settings__scroll {
+    padding: 16px 16px 20vh;
+  }
+
+  .settings__inner > .field {
+    padding: 12px 14px;
+  }
+}
+
+/* Settings: list on the left, content on the right */
+.settings {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  gap: var(--card-gap);
+  height: 100%;
+  padding: var(--card-gap);
+  background: var(--bg-app);
+}
+
+/* Like the workspace: navigation and content float as cards. */
+.settings__nav,
+.settings__panel {
+  background: var(--bg-card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.settings__nav {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: var(--safe-top);
+}
+
+.settings__heading {
+  flex: none;
+  margin: 0;
+  padding: 2px 18px 12px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.settings__list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 12px 20px;
+}
+
+.settings__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 10px;
+  border-radius: var(--radius-md);
+  text-align: left;
+  color: var(--text-primary);
+  transition: background 0.12s var(--ease-ios);
+}
+
+.settings__link:hover {
+  background: var(--fill-hover);
+}
+
+.settings__link--on,
+.settings__link--on:hover {
+  background: var(--accent-quiet);
+  color: var(--accent-text);
+}
+
+.settings__link-icon {
+  font-size: 19px;
+  color: var(--text-secondary);
+}
+
+.settings__link--on .settings__link-icon {
+  color: var(--accent-text);
+}
+
+/* "Persönlich" and "Diese Instanz" above their sections */
+.settings__group {
+  margin: 20px 0 4px;
+  padding: 0 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.settings__group:first-child {
+  margin-top: 4px;
+}
+
+/* "Hilfe" below the sections, set apart by a hairline. */
+.settings__link--help {
+  position: relative;
+  margin-top: 17px;
+  text-decoration: none;
+}
+
+.settings__link--help::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 10px;
+  right: 10px;
+  height: 1px;
+  background: var(--separator);
+}
+
+.settings__link-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.settings__link-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.settings__link-hint {
+  font-size: 12px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings__link-arrow {
+  flex: none;
+  font-size: 13px;
+  color: var(--text-tertiary);
+}
+
+.settings__panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding-top: var(--safe-top);
+}
+
+.settings__panel-header {
+  height: 64px;
+  padding-left: 20px;
+  border-bottom: 1px solid var(--separator);
+}
+
+.accounts__you {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* Settings → Mitglieder: a compact list that stays readable with many accounts */
+.members__count {
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--fill-control);
+  font-variant-numeric: tabular-nums;
+}
+
+.members__new {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.members__create {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--fill-hover);
+}
+
+.members__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.members__search {
+  display: flex;
+  flex: 1 1 180px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  background: var(--fill-control);
+  color: var(--text-secondary);
+}
+
+.members__search:focus-within {
+  box-shadow: 0 0 0 3px var(--accent-quiet);
+}
+
+.members__search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 0;
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.members__filter {
+  flex: 1 1 280px;
+}
+
+.members__filter-count {
+  margin-left: 2px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.members__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member + .member {
+  border-top: 0.5px solid var(--separator);
+}
+
+.member__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.member__row:hover {
+  background: var(--fill-hover);
+}
+
+.member__avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-quiet);
+  color: var(--accent-text);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.member__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.member__ai {
+  display: inline-flex;
+  color: var(--accent-text);
+  font-size: 14px;
+}
+
+.member__role {
+  flex: none;
+  min-width: 52px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--fill-control);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.member__role--admin {
+  background: var(--accent-quiet);
+  color: var(--accent-text);
+}
+
+.member__chevron {
+  flex: none;
+  color: var(--text-tertiary);
+  transition: transform 0.16s var(--ease-ios);
+}
+
+.member--open .member__chevron {
+  transform: rotate(180deg);
+}
+
+.member__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 2px 0 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--fill-hover);
+}
+
+.member__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: 8px;
+}
+
+.member__field .field__label {
+  margin-bottom: 4px;
+}
+
+.member__save {
+  flex: none;
+}
+
+.member__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.member__remove {
+  color: var(--danger);
+}
+
+.members__empty {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .member__form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dialog__text.settings__message,
+.dialog__text.settings__problem {
+  margin: 0 0 24px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  text-align: left;
+}
+
+.dialog__text.settings__message {
+  background: var(--accent-quiet);
+  color: var(--accent-text);
+}
+
+.dialog__text.settings__problem {
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  color: var(--danger);
+}
+
+.icon.settings__message-icon {
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+
+/* Two-factor setup in Einstellungen → Konto: the QR code, the key, the recovery codes. */
+.two-factor__qr {
+  display: inline-flex;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+}
+
+.two-factor__qr svg {
+  display: block;
+  width: 176px;
+  height: 176px;
+}
+
+.two-factor__codes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 6px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 15px;
+}
+
+/* Einstellungen → Auftritt (App\Livewire\Settings\BrandingPanel) and what it puts on the pages. */
+.branding__logo {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  object-fit: contain;
+}
+
+.field__input.branding__textarea {
+  width: 100%;
+  min-height: 72px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field__input.branding__css {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+

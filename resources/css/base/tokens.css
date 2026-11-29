@@ -1,0 +1,241 @@
+/* Design tokens – light and dark, and what the reading and accessibility settings switch. */
+
+/* Design tokens – light and dark. The accent defaults to ice blue
+   (resources/js/lib/accents.ts), the chosen accent overrides it at runtime. */
+:root,
+:root[data-theme='light'] {
+  --font-system:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, 'Helvetica Neue', sans-serif;
+  --font-ui: var(--font-system);
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  --accent: #1a6fb9;
+  /* A shade darker for text – #1a6fb9 stays just under 4.5:1 on hovered and selected rows */
+  --accent-text: #1968b0;
+  --accent-selection: #1a6fb9;
+  --accent-quiet: rgba(26, 111, 185, 0.12);
+  --danger: #d70015;
+  --danger-fill: #d70015;
+
+  --bg-app: #eef3f8;
+  /* The floating columns (sidebar, list + editor) on the app background */
+  --bg-card: #ffffff;
+  --card-border: rgba(45, 62, 80, 0.12);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.03);
+  --bg-sidebar: rgba(240, 244, 249, 0.72);
+  --bg-list: rgba(251, 252, 254, 0.86);
+  --bg-editor: #ffffff;
+  --bg-elevated: rgba(255, 255, 255, 0.86);
+  --bg-code: rgba(110, 125, 140, 0.1);
+
+  --text-primary: #13202d;
+  /* All secondary body text – reaches at least 4.5:1 everywhere */
+  --text-secondary: #5b6b7a;
+  /* Decoration only: icons, disabled controls */
+  --text-tertiary: rgba(45, 62, 80, 0.6);
+  --text-on-accent: #ffffff;
+
+  --fill-hover: rgba(110, 125, 140, 0.1);
+  --fill-active: rgba(110, 125, 140, 0.16);
+  --fill-control: rgba(110, 125, 140, 0.08);
+  /* The chosen option of a segmented control – raised above --fill-control */
+  --segment-on: #ffffff;
+
+  --separator: rgba(45, 62, 80, 0.13);
+  --separator-strong: rgba(45, 62, 80, 0.24);
+
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-card: 16px;
+  /* Space around and between the cards */
+  --card-gap: 10px;
+
+  --shadow-popover: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 12px 34px rgba(0, 0, 0, 0.18);
+  --shadow-modal: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 24px 68px rgba(0, 0, 0, 0.24);
+
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /*
+   * The edges the device claims for itself: Dynamic Island and status bar at
+   * the top, home indicator at the bottom, the notch at the side in landscape.
+   * As tokens so every surface shares the same source – and so the values can
+   * be overridden in one place for experimenting.
+   */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  color-scheme: light;
+}
+
+/*
+ * Column widths: a plain `:root` rule, not part of the theme blocks above –
+ * the media queries below must be able to override them, and a
+ * `[data-theme]` selector would always win.
+ */
+:root {
+  --sidebar-width: 290px;
+  --list-width: 390px;
+}
+
+:root[data-theme='dark'] {
+  --accent: #2274c6;
+  --accent-text: #7cc6f4;
+  --accent-selection: #2274c6;
+  --accent-quiet: rgba(34, 116, 198, 0.22);
+  --danger: #ff6961;
+  --danger-fill: #e02a20;
+
+  --bg-app: #0d1117;
+  --bg-card: #161b22;
+  --card-border: rgba(61, 68, 77, 0.42);
+  --card-shadow: none;
+  --bg-sidebar: rgba(22, 27, 34, 0.72);
+  --bg-list: rgba(18, 23, 30, 0.86);
+  --bg-editor: #161b22;
+  --bg-elevated: rgba(33, 38, 45, 0.92);
+  --bg-code: rgba(110, 125, 140, 0.24);
+
+  --text-primary: #e6edf3;
+  --text-secondary: #9aa8b5;
+  --text-tertiary: rgba(230, 237, 243, 0.4);
+
+  --fill-hover: rgba(110, 125, 140, 0.2);
+  --fill-active: rgba(110, 125, 140, 0.32);
+  --fill-control: rgba(110, 125, 140, 0.24);
+  --segment-on: #484f58;
+
+  --separator: rgba(61, 68, 77, 0.5);
+  --separator-strong: rgba(61, 68, 77, 0.8);
+
+  --shadow-popover: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 12px 34px rgba(0, 0, 0, 0.6);
+  --shadow-modal: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 24px 68px rgba(0, 0, 0, 0.7);
+
+  color-scheme: dark;
+}
+
+/*
+ * Reading and accessibility (resources/js/lib/reading.ts).
+ *
+ * The choices hang on the root element as data attributes and only set
+ * variables here. Size, line spacing and width apply to the text of notes –
+ * the controls stay as they are, otherwise the whole window would shift. The
+ * typeface, contrast, motion and links apply everywhere.
+ */
+:root {
+  --reading-base: 15.5px;
+  --reading-scale: 1;
+  --reading-title-base: 28px;
+  --reading-title-scale: 1;
+  --reading-leading: 1.62;
+  --reading-leading-extra: 0;
+  --reading-width: 720px;
+}
+
+:root[data-font='small'] {
+  --reading-scale: 0.935;
+  --reading-title-scale: 0.93;
+}
+
+:root[data-font='large'] {
+  --reading-scale: 1.13;
+  --reading-title-scale: 1.1;
+  --reading-leading: 1.66;
+}
+
+:root[data-font='xlarge'] {
+  --reading-scale: 1.32;
+  --reading-title-scale: 1.22;
+  --reading-leading: 1.66;
+}
+
+:root[data-leading='relaxed'] {
+  --reading-leading-extra: 0.24;
+}
+
+:root[data-leading='loose'] {
+  --reading-leading-extra: 0.5;
+}
+
+:root[data-width='narrow'] {
+  --reading-width: 600px;
+}
+
+:root[data-width='wide'] {
+  --reading-width: 940px;
+}
+
+:root[data-typeface='atkinson'] {
+  --font-ui: 'Atkinson Hyperlegible', var(--font-system);
+}
+
+:root[data-typeface='lexend'] {
+  --font-ui: 'Lexend', var(--font-system);
+}
+
+:root[data-typeface='opendyslexic'] {
+  --font-ui: 'OpenDyslexic', var(--font-system);
+}
+
+:root[data-typeface='literata'] {
+  --font-ui: 'Literata', Georgia, serif;
+}
+
+/* Higher contrast: darker secondary text, firmer lines – chosen, or asked for by the system */
+:root[data-contrast='more'][data-theme='light'] {
+  --text-secondary: #2d3e50;
+  --text-tertiary: #4a5a6a;
+  --separator: rgba(45, 62, 80, 0.36);
+  --separator-strong: rgba(45, 62, 80, 0.56);
+  --card-border: rgba(45, 62, 80, 0.42);
+  --fill-control: rgba(110, 125, 140, 0.16);
+}
+
+:root[data-contrast='more'][data-theme='dark'] {
+  --text-secondary: rgba(230, 237, 243, 0.86);
+  --text-tertiary: rgba(230, 237, 243, 0.68);
+  --separator: rgba(150, 165, 180, 0.6);
+  --separator-strong: rgba(170, 185, 200, 0.8);
+  --card-border: rgba(150, 165, 180, 0.62);
+  --fill-control: rgba(110, 125, 140, 0.36);
+}
+
+@media (prefers-contrast: more) {
+  :root[data-contrast='system'][data-theme='light'] {
+    --text-secondary: #2d3e50;
+    --text-tertiary: #4a5a6a;
+    --separator: rgba(45, 62, 80, 0.36);
+    --separator-strong: rgba(45, 62, 80, 0.56);
+    --card-border: rgba(45, 62, 80, 0.42);
+    --fill-control: rgba(110, 125, 140, 0.16);
+  }
+
+  :root[data-contrast='system'][data-theme='dark'] {
+    --text-secondary: rgba(230, 237, 243, 0.86);
+    --text-tertiary: rgba(230, 237, 243, 0.68);
+    --separator: rgba(150, 165, 180, 0.6);
+    --separator-strong: rgba(170, 185, 200, 0.8);
+    --card-border: rgba(150, 165, 180, 0.62);
+    --fill-control: rgba(110, 125, 140, 0.36);
+  }
+}
+
+/* Reduced motion when chosen here; the system setting is handled further down */
+:root[data-motion='reduce'] *,
+:root[data-motion='reduce'] *::before,
+:root[data-motion='reduce'] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Compact layouts */
+@media (max-width: 1080px) {
+  :root {
+    --sidebar-width: 250px;
+    --list-width: 320px;
+  }
+}

@@ -1,0 +1,266 @@
+/* The app shell: three columns as cards, overlays, the loading screen, pull to sync. */
+
+/* App shell: three columns */
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) var(--list-width) minmax(0, 1fr);
+  /*
+   * One row with all the height. Hosts of dialogs sit in the grid too and
+   * spill into a row below once a view leaves a column free (the template
+   * gallery spans two) – an auto row would then take a share of the height.
+   */
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  padding: var(--card-gap);
+  background: var(--bg-app);
+}
+
+/*
+ * The columns float as cards on the app background: the sidebar on its own,
+ * list and editor sharing one card with a hairline between them. (Phones
+ * stack the columns full-bleed instead – see the phone section.)
+ */
+.app > .sidebar,
+.app > .notelist,
+.app > .editor {
+  background: var(--bg-card);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.app > .sidebar {
+  /* The gap lives in the sidebar's column, so the grid stays three columns wide. */
+  margin-right: var(--card-gap);
+  border-radius: var(--radius-card);
+}
+
+.app > .notelist {
+  border-radius: var(--radius-card) 0 0 var(--radius-card);
+  border-right-color: var(--separator);
+}
+
+.app > .editor {
+  border-left: none;
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.pane__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 10px 0 14px;
+  flex: none;
+}
+
+.pane__title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pane__spacer {
+  flex: 1;
+}
+
+.pane__scroll {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* The app icon in the accent colour – set before the first paint (theme-boot), so no other colour flashes */
+.app-icon {
+  background: var(--app-icon) center / cover no-repeat;
+}
+
+/*
+ * Focus mode: only the text.
+ *
+ * The two left columns disappear instead of getting narrower – half hidden
+ * they would still be in view, and that is exactly what this is not about.
+ */
+.app[data-focus='on'] {
+  /* One column instead of three – otherwise the editor would stay stuck in its old one. */
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app[data-focus='on'] .sidebar,
+.app[data-focus='on'] .notelist,
+.app[data-focus='on'] .drawer-scrim {
+  display: none;
+}
+
+.app[data-focus='on'] .editor {
+  border-left: none;
+}
+
+/* Popover, menu, dialog */
+/*
+ * The layers from bottom to top:
+ *   40 toolbar · 55 drawer backdrop · 60 drawer ·
+ *   69 assistant · 70 assistant button · 80 suggestion card ·
+ *  100 dialogs and menus · 120 drag preview
+ * Dialogs must sit above the drawer and the assistant – both of them can
+ * open some.
+ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+.overlay--dim {
+  /* As with the drawer: the status bar stays free of the dimming. */
+  top: var(--safe-top);
+  background: rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Never under the Dynamic Island, notch or home indicator. */
+  padding: max(20px, var(--safe-top)) max(20px, var(--safe-right)) max(20px, var(--safe-bottom))
+    max(20px, var(--safe-left));
+  /* When the keyboard is up, the dialog stays centered in the remaining space. */
+  bottom: var(--kb-inset, 0px);
+  animation: fade-in 0.18s var(--ease-ios);
+}
+
+/* The floating plus */
+.plus-fab {
+  position: absolute;
+  right: 16px;
+  bottom: max(16px, var(--safe-bottom));
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 26px;
+  color: var(--text-on-accent);
+  background: var(--accent);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.22),
+    0 1px 3px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 0.18s var(--ease-ios),
+    box-shadow 0.18s var(--ease-ios);
+}
+
+.plus-fab:hover {
+  transform: scale(1.06);
+}
+
+.plus-fab:active {
+  transform: scale(0.94);
+}
+
+.plus-fab:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px var(--accent-quiet),
+    0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+/*
+ * Whatever is in the foreground locks everything beneath it: no touches, no
+ * swipe gestures, no scrolling areas. Three levers because not every one works
+ * everywhere – `pointer-events` does not stop scrolling on iOS. The attribute
+ * is set by [resources/js/lib/scroll-lock.ts](resources/js/lib/scroll-lock.ts).
+ *
+ * `app` locks the columns (assistant panel beside them), `all` additionally
+ * everything else beneath a dialog.
+ */
+:root[data-locked] .app,
+:root[data-locked='all'] .ai-panel {
+  pointer-events: none;
+  touch-action: none;
+}
+
+:root[data-locked] .app .pane__scroll,
+:root[data-locked] .app .editor__scroll,
+:root[data-locked='all'] .ai-panel__scroll {
+  overflow: hidden;
+}
+
+/* Loading indicator */
+.splash {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  /* The same surface as the app afterwards – otherwise the launch flashes grey. */
+  background: var(--bg-editor);
+}
+
+/* Drawer for the notebooks (narrow layout only) */
+.drawer-scrim {
+  display: none;
+}
+
+/* Swipe aside */
+
+/* Pull to sync */
+.pull-refresh {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: height 0.3s var(--ease-ios);
+}
+
+.pull-refresh__ring {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.2px solid var(--separator-strong);
+  border-top-color: var(--accent);
+  transition: transform 0.2s var(--ease-ios);
+}
+
+.pull-refresh--ready .pull-refresh__ring {
+  transform: rotate(180deg);
+}
+
+.pull-refresh--spinning .pull-refresh__ring {
+  animation: spin 0.7s linear infinite;
+}
+
+/* Offline view: the notice at the top of the sidebar */
+.offline-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 12px 10px;
+  padding: 9px 11px;
+  border-radius: var(--radius-md);
+  background: var(--fill-control);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.offline-banner .icon {
+  flex: none;
+  margin-top: 2px;
+  font-size: 14px;
+}
+
+/* An instance logo is shown whole, not cut to a square like the Snowfox icon. */
+:root[data-brand-logo] .app-icon {
+  background-size: contain;
+}
