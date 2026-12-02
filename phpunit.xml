@@ -32,8 +32,9 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
-        <!-- Tests must not depend on a local .env: their own key, the default disk. -->
+        <!-- Tests must not depend on a local .env: their own key, Laravel's default address, the default disk. -->
         <env name="APP_KEY" value="base64:IFe022/2xrQQuHsOpOrMNThCa93HDXkHZcgsM3USLF0="/>
+        <env name="APP_URL" value="http://localhost"/>
         <env name="NOTES_FILES_DISK" value="local"/>
         <!-- No test asks GitHub for new versions; tests/Feature/UpdateCheckTest.php sets its own feed. -->
         <env name="NOTES_UPDATE_FEED" value=""/>
