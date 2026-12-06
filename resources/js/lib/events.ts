@@ -133,6 +133,8 @@ export const LivewireEvent = {
   noteRemoved: 'note-removed',
   /** Mentions inbox changed. */
   inboxChanged: 'inbox-changed',
+  /** Search all notes for a keyword. */
+  searchNotes: 'search-notes',
   /** Expand a folder row in the sidebar. */
   expandFolder: 'expand-folder',
   /** OCR finished for the listed files. */
@@ -167,6 +169,7 @@ export interface LivewireEventPayload {
   'note-revision': { id: string; previous: number; revision: number }
   'note-removed': { id: string }
   'inbox-changed': undefined
+  'search-notes': { query: string }
   'expand-folder': { id: string }
   'pdf-text-changed': { files: string[] }
   'assistant-changed-note': { id: string }

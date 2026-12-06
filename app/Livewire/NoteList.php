@@ -97,6 +97,15 @@ final class NoteList extends Component
     #[Allow(Role::Reader)]
     public function refresh(): void {}
 
+    /** A keyword at the open note was clicked – searched for in all notes. */
+    #[On(Events::SEARCH_NOTES)]
+    #[Allow(Role::Reader)]
+    public function searchFor(string $query): void
+    {
+        $this->search = $query;
+        $this->everywhere = true;
+    }
+
     #[Allow(Role::Reader)]
     public function open(string $id): void
     {

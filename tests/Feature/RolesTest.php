@@ -266,8 +266,8 @@ it('opens exactly these methods and properties to readers', function (string $cl
 })->with([
     'workspace' => [Workspace::class, ['selectView', 'openNote', 'noteRemoved', 'treeChanged'], ['view', 'note']],
     'sidebar' => [Sidebar::class, ['refresh', 'select', 'toggle', 'expand', 'folderNoteCount'], ['view']],
-    'note list' => [NoteList::class, ['refresh', 'open', 'setSort', 'openMention', 'markSeen', 'markAllSeen', 'removeMention', 'labelNames', 'showCalendar', 'leaf', 'showToday', 'showDay'], ['view', 'note', 'search', 'everywhere', 'shown']],
-    'note editor' => [NoteEditor::class, ['remoteRevision', 'reload', 'openVersions', 'closeDialog', 'pdfTextChanged', 'linkTargets', 'assistantChanged', 'changedElsewhere'], ['note']],
+    'note list' => [NoteList::class, ['refresh', 'open', 'setSort', 'openMention', 'markSeen', 'markAllSeen', 'removeMention', 'labelNames', 'showCalendar', 'leaf', 'showToday', 'showDay', 'searchFor'], ['view', 'note', 'search', 'everywhere', 'shown']],
+    'note editor' => [NoteEditor::class, ['remoteRevision', 'reload', 'openVersions', 'closeDialog', 'pdfTextChanged', 'linkTargets', 'assistantChanged', 'changedElsewhere', 'searchKeyword'], ['note']],
     'assistant' => [Assistant::class, [], []],
     'settings' => [Settings::class, ['show'], ['category']],
     'help' => [Help::class, [], []],

@@ -71,6 +71,7 @@
             </div>
 
             <x-tag-field :note="$model" :suggestions="$labelSuggestions" :$locked />
+            <x-keyword-list :$keywords :$locked />
 
             <div wire:ignore x-ref="content" class="editor__content"
                  data-people="{{ json_encode($people) }}"></div>

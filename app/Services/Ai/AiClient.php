@@ -46,6 +46,17 @@ final readonly class AiClient
         return $this->chatWith($provider, (string) $this->settings->chatModel(), $messages, $tools, $onDelta, $json, $maxTokens);
     }
 
+    /**
+     * One request to a given service and model, without tools – for work that
+     * does not follow the AI-Assistant's choice (App\Services\Notes\Keywords).
+     *
+     * @param  list<array<string, mixed>>  $messages
+     */
+    public function complete(AiProvider $provider, string $model, array $messages, bool $json = false, ?int $maxTokens = null): ChatResult
+    {
+        return $this->chatWith($provider, $model, $messages, [], null, $json, $maxTokens);
+    }
+
     /** Whether the chosen model turned the tools down before – asked again after a day, a newer model may know them. */
     public function refusesTools(): bool
     {

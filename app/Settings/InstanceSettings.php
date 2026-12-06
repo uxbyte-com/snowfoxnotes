@@ -259,10 +259,10 @@ final class InstanceSettings
         return $provider !== null && $this->isReachable($provider) && $this->transcribeModel() !== null;
     }
 
-    /** The decrypted API key – stored encrypted and never handed out again. */
+    /** The decrypted API key – stored encrypted and never handed out again; otherwise the one from the environment. */
     public function secret(AiProvider $provider): ?string
     {
-        return $this->decrypted($provider->secretKey());
+        return $this->decrypted($provider->secretKey()) ?? $provider->configuredKey();
     }
 
     public function hasSecret(AiProvider $provider): bool
