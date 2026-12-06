@@ -7,6 +7,7 @@ namespace App\Livewire;
 use App\Enums\EditorDialog;
 use App\Enums\Role;
 use App\Enums\SelectionKind;
+use App\Exceptions\AiRequestFailed;
 use App\Livewire\Authorization\Allow;
 use App\Livewire\Concerns\AssistsWithNote;
 use App\Livewire\Concerns\ManagesNoteVersions;
@@ -17,6 +18,7 @@ use App\Models\Note;
 use App\Models\User;
 use App\Services\Access\FolderAccess;
 use App\Services\Files\MediaLibrary;
+use App\Services\Notes\Keywords;
 use App\Services\Notes\LinkTargets;
 use App\Services\Notes\Mentions;
 use App\Services\Notes\Notes;
@@ -26,13 +28,15 @@ use App\Services\Notes\Versions;
 use App\Services\Ocr\OcrQueue;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Reactive;
 use Livewire\Attributes\Renderless;
 use Livewire\Component;
 
 /**
- * Column 3: title, metadata, labels and the editor.
+ * Column 3: title, metadata, labels, keywords and the editor.
  *
  * Typing happens in the browser (TipTap), saving here. The editor sits behind
  * `wire:ignore` and is only rebuilt when the note or its content changes from
@@ -140,6 +144,47 @@ final class NoteEditor extends Component
             $notes->setTags($note, array_values(array_diff($note->tags(), [$tag])));
             $this->announceRevision($note, $before);
         });
+    }
+
+    /**
+     * The editor asks after a pause in typing: the AI picks the note's keywords
+     * anew if its text changed. Nothing is sent for an unchanged note.
+     */
+    public function refreshKeywords(Keywords $keywords, ?string $id = null): void
+    {
+        $note = $id === null || $id === $this->note ? $this->editable() : null;
+        if ($note === null || Gate::denies('keywords') || Gate::denies('update', $note)) {
+            $this->skipRender();
+
+            return;
+        }
+        try {
+            $changed = $keywords->refresh($note, (string) Auth::id());
+        } catch (AiRequestFailed $failure) {
+            // Keywords are a side matter – writing goes on, the log tells why they are missing.
+            Log::warning('Keywords: '.$failure->getMessage());
+            $changed = false;
+        }
+        if (! $changed) {
+            $this->skipRender();
+        }
+    }
+
+    /** The X at a keyword: it goes and does not come back for this note. */
+    public function removeKeyword(Keywords $keywords, string $keyword): void
+    {
+        $note = $this->editable();
+        if ($note === null || Gate::denies('update', $note) || ! $keywords->dismiss($note, $keyword)) {
+            $this->skipRender();
+        }
+    }
+
+    /** A keyword was clicked: the list searches all notes for it. */
+    #[Allow(Role::Reader)]
+    public function searchKeyword(string $keyword): void
+    {
+        $this->dispatch(Events::SEARCH_NOTES, query: $keyword);
+        $this->skipRender();
     }
 
     /** The day the note belongs to (calendar) – empty takes it away. */
@@ -311,6 +356,7 @@ final class NoteEditor extends Component
                 'files' => $media->embeddedIn($note->markdown),
                 'revision' => $note->revision,
                 'editable' => ! $trashed && $canWrite,
+                'keywords' => ! $trashed && $canWrite && Gate::allows('keywords'),
             ],
             'pdfNotes' => $note->isPdf() && ! $note->trashed() ? $pdfNotes->related($note) : collect(),
             'pdfFile' => $note->isPdf() ? $note->pdf : null,
@@ -320,6 +366,7 @@ final class NoteEditor extends Component
             // Oneself first – naming oneself puts the note into one's own inbox, as a reminder.
             'people' => User::orderByRaw('id = ? desc', [Auth::id()])->orderBy('name')->get(['id', 'name'])
                 ->map(fn (User $user): array => ['id' => $user->id, 'name' => $user->name, 'self' => $user->id === Auth::id()]),
+            'keywords' => $note->keywords(),
             'labelSuggestions' => Label::whereNotIn('name', $note->tags())->orderBy('name')->pluck('name'),
             'versions' => $this->dialog === EditorDialog::Versions->value ? $note->versions()->get() : collect(),
             'maxVersions' => $versions->maxPerNote(),

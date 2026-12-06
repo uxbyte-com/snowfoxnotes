@@ -38,6 +38,8 @@
         <env name="NOTES_FILES_DISK" value="local"/>
         <!-- No test asks GitHub for new versions; tests/Feature/UpdateCheckTest.php sets its own feed. -->
         <env name="NOTES_UPDATE_FEED" value=""/>
+        <!-- Never the developer's own OpenAI key from .env – tests set one themselves and fake the answers. -->
+        <env name="OPENAI_API_KEY" value="" force="true"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="CACHE_STORE" value="array"/>

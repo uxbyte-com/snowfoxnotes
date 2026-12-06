@@ -36,6 +36,9 @@ final class Events
 
     public const INBOX_CHANGED = 'inbox-changed';
 
+    /** Search all notes for `query` – a keyword at a note was clicked. */
+    public const SEARCH_NOTES = 'search-notes';
+
     public const EXPAND_FOLDER = 'expand-folder';
 
     /** Text recognition made progress. */
