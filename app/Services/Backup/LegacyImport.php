@@ -188,7 +188,7 @@ final class LegacyImport
         // Release references to parents that did not come along.
         $known = Folder::withTrashed()->pluck('id')->flip();
         Folder::withTrashed()->whereNotNull('parent_id')->get(['id', 'parent_id'])
-            ->filter(fn ($f) => ! $known->has($f->parent_id))
+            ->filter(fn ($f) => $f->parent_id !== null && ! $known->has($f->parent_id))
             ->each(fn ($f) => Folder::withTrashed()->whereKey($f->id)->update(['parent_id' => null]));
     }
 

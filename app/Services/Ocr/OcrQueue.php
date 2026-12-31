@@ -109,7 +109,7 @@ final readonly class OcrQueue
         }
         $places = $this->placesOf($file);
 
-        return $places->isNotEmpty() && ($this->settings->ocrSendsPrivate() || ! $this->isRestricted($places));
+        return $places->count() > 0 && ($this->settings->ocrSendsPrivate() || ! $this->isRestricted($places));
     }
 
     /** Are the scanned pages of this file for Tesseract? With Mistral chosen, that is what restricted folders get. */
@@ -125,7 +125,7 @@ final readonly class OcrQueue
     /** Is the file in a note at all? One that is not yet belongs to whoever uploaded it. */
     public function isHeld(StoredFile $file): bool
     {
-        return $this->placesOf($file)->isNotEmpty();
+        return $this->placesOf($file)->count() > 0;
     }
 
     /**
@@ -236,6 +236,6 @@ final readonly class OcrQueue
     /** @param  Collection<int, string|null>  $places */
     private function isRestricted(Collection $places): bool
     {
-        return $places->intersect($this->access->restrictedFolderIds())->isNotEmpty();
+        return $places->intersect($this->access->restrictedFolderIds())->count() > 0;
     }
 }
