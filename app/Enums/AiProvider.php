@@ -35,6 +35,14 @@ enum AiProvider: string
         };
     }
 
+    /** A key from the environment (OPENAI_API_KEY) – used while none is stored in the settings. */
+    public function configuredKey(): ?string
+    {
+        $key = $this === self::Openai ? config('services.openai.key') : null;
+
+        return is_string($key) && trim($key) !== '' ? trim($key) : null;
+    }
+
     /** An own server often runs without a key; the services never do. */
     public function needsKey(): bool
     {

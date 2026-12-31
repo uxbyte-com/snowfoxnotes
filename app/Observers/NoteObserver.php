@@ -6,10 +6,11 @@ namespace App\Observers;
 
 use App\Models\Note;
 use App\Services\Search\Search;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Keeps what hangs off a note in step with it: the search index on every
- * change, and versions, annotations, mentions and the PDF file once the note
+ * change, and keywords, versions, annotations, mentions and the PDF file once the note
  * is gone for good.
  */
 final readonly class NoteObserver
@@ -35,6 +36,7 @@ final readonly class NoteObserver
     {
         $this->search->forget($note->id);
         $note->labels()->detach();
+        DB::table('note_keywords')->where('note_id', $note->id)->delete();
         $note->versions()->delete();
         $note->annotations()->delete();
         $note->mentions()->delete();

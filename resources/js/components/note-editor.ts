@@ -30,6 +30,9 @@ interface NoteEditorState {
 
 type This = AlpineThis<NoteEditorState, NoteEditorRefs>
 
+/** How long typing has to rest before the AI looks for keywords again – every request costs. */
+export const KEYWORD_PAUSE_MS = 4000
+
 /**
  * What the server renders as `data-payload`. Not an argument in `x-data`:
  * a changed expression makes Alpine start the component anew, and a new
@@ -51,6 +54,7 @@ function readPeople(content: HTMLElement): Account[] {
 
 export function noteEditor(): NoteEditorState {
   let mounted: MountedEditor | null = null
+  let keywordTimer: ReturnType<typeof setTimeout> | undefined
   const unsubscribe: Array<() => void> = []
 
   return {
@@ -60,6 +64,12 @@ export function noteEditor(): NoteEditorState {
     init() {
       const wire = this.$wire
       const payload = readPayload(this.$el)
+      // After a pause in typing; the server sends nothing to the AI for unchanged text.
+      const refreshKeywords = (delay = KEYWORD_PAUSE_MS) => {
+        if (!payload.keywords) return
+        clearTimeout(keywordTimer)
+        keywordTimer = setTimeout(() => void wire.call('refreshKeywords', payload.id), delay)
+      }
       mounted = mountEditor({
         payload,
         content: this.$refs.content,
@@ -70,7 +80,11 @@ export function noteEditor(): NoteEditorState {
         onBanner: (text) => (this.banner = text),
         host: {
           // With the id: the last save may arrive after the column switched to another note.
-          save: (markdown, base) => wire.call('saveContent', markdown, base, payload.id) as Promise<SaveResult>,
+          save: async (markdown, base) => {
+            const result = (await wire.call('saveContent', markdown, base, payload.id)) as SaveResult
+            refreshKeywords()
+            return result
+          },
           linkTargets: (query) => wire.call('linkTargets', query) as Promise<LinkTarget[]>,
           mention: (userId) => wire.call('mention', userId) as Promise<boolean>,
           withdrawMention: (userId) => wire.call('withdrawMention', userId) as Promise<void>,
@@ -80,6 +94,9 @@ export function noteEditor(): NoteEditorState {
           openNote: (id) => dispatchLivewire(LivewireEvent.openNote, { id }),
         },
       })
+      // Written elsewhere (another device, the AI-Assistant, an import): catch up once on opening.
+      refreshKeywords(0)
+      unsubscribe.push(() => clearTimeout(keywordTimer))
       unsubscribe.push(listen(AppEvent.editorFind, () => mounted?.find()))
       // A new title or label is no change of text – without this the next save would look like a conflict.
       unsubscribe.push(

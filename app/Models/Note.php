@@ -22,6 +22,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 
 /**
  * A note. Its content is Markdown – the editor shows it formatted.
@@ -44,6 +45,7 @@ use Illuminate\Support\Carbon;
  * @property int|null $pdf_pages
  * @property string|null $date the day the note belongs to, `Y-m-d` – shown in the calendar
  * @property Carbon|null $ai_text_at when the AI-Assistant first wrote text into the note (App\Services\Notes\Notes::markAiText)
+ * @property string|null $keywords_source hash of the text the keywords were taken from (App\Services\Notes\Keywords)
  * @property int $revision
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
@@ -142,6 +144,21 @@ class Note extends Model
         sort($names, SORT_NATURAL | SORT_FLAG_CASE);
 
         return $names;
+    }
+
+    /**
+     * The keywords the AI picked out of the note (App\Services\Notes\Keywords), most important first.
+     *
+     * @return list<string>
+     */
+    public function keywords(): array
+    {
+        return array_values(array_map(strval(...), DB::table('note_keywords')
+            ->where('note_id', $this->id)
+            ->where('dismissed', false)
+            ->orderBy('position')
+            ->pluck('keyword')
+            ->all()));
     }
 
     /**
