@@ -6,6 +6,7 @@ namespace App\Providers;
 
 use App\Livewire\Authorization\LivewireAccessControl;
 use App\Models\User;
+use App\Services\Notes\Keywords;
 use App\Settings\Branding;
 use App\Settings\InstanceSettings;
 use App\Support\InstanceKey;
@@ -37,6 +38,8 @@ final class AppServiceProvider extends ServiceProvider
         Gate::define('admin', fn (User $user): bool => $user->isAdmin());
         // The AI-Assistant is off until an admin chooses a service – then it is for whoever may use it.
         Gate::define('ai', fn (User $user): bool => $user->mayUseAi() && $this->app->make(InstanceSettings::class)->assistantOn());
+        // Keywords go to OpenAI whichever service answers in the AI-Assistant – the same permission, its own switch.
+        Gate::define('keywords', fn (User $user): bool => $user->mayUseAi() && $user->canWrite() && $this->app->make(Keywords::class)->enabled());
 
         // The same rules for every Livewire action and property, deny by default.
         LivewireAccessControl::install();

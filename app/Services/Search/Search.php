@@ -68,7 +68,7 @@ final class Search
             $note->id,
             $note->title,
             // Plus the recognised text of its PDFs – its own and attached ones.
-            Markdown::plainText($note->markdown, PHP_INT_MAX).' '.implode(' ', $note->tags()).' '.$this->pdfPages->plain($this->pdfPages->fileIdsOf($note)),
+            Markdown::plainText($note->markdown, PHP_INT_MAX).' '.implode(' ', $note->tags()).' '.implode(' ', $note->keywords()).' '.$this->pdfPages->plain($this->pdfPages->fileIdsOf($note)),
         ]);
     }
 
@@ -189,9 +189,13 @@ final class Search
      */
     public static function whereContains(Builder $query, string $column, string $input, string $boolean = 'and'): Builder
     {
-        $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $input).'%';
+        return $query->whereRaw($column." like ? escape '\\'", [self::likePattern($input)], $boolean);
+    }
 
-        return $query->whereRaw($column." like ? escape '\\'", [$like], $boolean);
+    /** `%input%` with `%`, `_` and `\` escaped for `LIKE … ESCAPE '\'`. */
+    private static function likePattern(string $input): string
+    {
+        return '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $input).'%';
     }
 
     /** @return list<string> */
@@ -199,7 +203,8 @@ final class Search
     {
         return array_values(Note::query()
             ->where(fn (Builder $query) => self::whereContains(self::whereContains($query, 'title', $input), 'markdown', $input, 'or')
-                ->orWhereHas('labels', fn (Builder $labels) => self::whereContains($labels, 'name', $input)))
+                ->orWhereHas('labels', fn (Builder $labels) => self::whereContains($labels, 'name', $input))
+                ->orWhereIn('id', DB::table('note_keywords')->select('note_id')->where('dismissed', false)->whereRaw("keyword like ? escape '\\'", [self::likePattern($input)])))
             ->limit($limit)
             ->get(['id'])
             ->map(fn (Note $note): string => $note->id)

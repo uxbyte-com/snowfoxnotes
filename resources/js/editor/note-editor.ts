@@ -43,6 +43,8 @@ export interface EditorPayload {
   files: FileStore
   revision: number
   editable: boolean
+  /** Whether the AI picks keywords out of the note (App\Services\Notes\Keywords). */
+  keywords?: boolean
 }
 
 /** What the surrounding component provides: saving and loading run through it. */

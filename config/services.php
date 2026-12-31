@@ -42,9 +42,10 @@ return [
     | AI providers
     |--------------------------------------------------------------------------
     |
-    | API keys are not configured here: they are entered in the settings page
-    | and stored encrypted in app_settings (see App\Settings\InstanceSettings),
-    | like the address of an own server.
+    | API keys are entered in the settings page and stored encrypted in
+    | app_settings (see App\Settings\InstanceSettings), like the address of an
+    | own server. An OpenAI key may also come from OPENAI_API_KEY – used while
+    | none is stored in the settings.
     | Timeouts are in seconds.
     |
     */
@@ -58,6 +59,20 @@ return [
 
     'openai' => [
         'url' => 'https://api.openai.com/v1',
+        'key' => env('OPENAI_API_KEY'),
+    ],
+
+    // Keywords picked out of a note while it is written (App\Services\Notes\Keywords) – always by OpenAI.
+    'keywords' => [
+        'enabled' => (bool) env('NOTES_AUTO_KEYWORDS', true),
+        'model' => env('NOTES_KEYWORDS_MODEL', 'gpt-5-mini'),
+        // Shorter notes have nothing worth picking out yet.
+        'min_length' => 80,
+        // At most this much of a note's text is sent.
+        'text_length' => 6000,
+        'max' => 8,
+        // Requests per account and minute – every one costs money.
+        'per_minute' => 10,
     ],
 
     'mistral' => [

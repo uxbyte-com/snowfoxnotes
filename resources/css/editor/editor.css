@@ -316,6 +316,44 @@
   padding: 12px 0 4px;
 }
 
+.editor__keywords {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0 4px;
+}
+
+.keyword-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  padding: 2px 4px 2px 9px;
+  border: 1px dashed var(--accent-text);
+  border-radius: 999px;
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.keyword-chip:hover,
+.keyword-chip:focus-within {
+  background: var(--accent-quiet);
+}
+
+.keyword-chip__search {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: none;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
 .editor__banner {
   display: flex;
   align-items: center;
